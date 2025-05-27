@@ -5,7 +5,7 @@ import java.util.Objects;
 public class Accessorio {
     private int id;
     private String nome;
-    private int prezzo;
+    private double prezzo;
     private int quantita;
     private String descrizione;
     private String immagine1;
@@ -13,7 +13,7 @@ public class Accessorio {
     public Accessorio() {
     }
 
-    public Accessorio(String nome, int prezzo, int quantita, String descrizione, String immagine1) {
+    public Accessorio(String nome, double prezzo, int quantita, String descrizione, String immagine1) {
         this.nome = nome;
         this.prezzo = prezzo;
         this.quantita = quantita;
@@ -37,11 +37,11 @@ public class Accessorio {
         this.nome = nome;
     }
 
-    public int getPrezzo() {
+    public double getPrezzo() {
         return prezzo;
     }
 
-    public void setPrezzo(int prezzo) {
+    public void setPrezzo(double prezzo) {
         this.prezzo = prezzo;
     }
 

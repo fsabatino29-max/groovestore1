@@ -14,7 +14,8 @@ public class Ordini {
     public Ordini() {
     }
 
-    public Ordini(String dataOrdine, String stato, String metodoPagamento, double totale) {
+    public Ordini(int codiceOrdine, String dataOrdine, String stato, String metodoPagamento, double totale) {
+        this.codiceOrdine = codiceOrdine;
         this.dataOrdine = dataOrdine;
         this.stato = stato;
         this.metodoPagamento = metodoPagamento;

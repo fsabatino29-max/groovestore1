@@ -1,12 +1,10 @@
 package model.bean;
 
-import java.util.Objects;
-
-public class carrello {
+public class Carrello {
     private int idCarrello;
     private int idUtente;
 
-    public carrello(int idCarrello, int idUtente) {
+    public Carrello(int idCarrello, int idUtente) {
         this.idCarrello = idCarrello;
         this.idUtente = idUtente;
     }
@@ -30,7 +28,7 @@ public class carrello {
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
-        carrello carrello = (carrello) o;
+        Carrello carrello = (Carrello) o;
         return idCarrello == carrello.idCarrello && idUtente == carrello.idUtente;
     }
 

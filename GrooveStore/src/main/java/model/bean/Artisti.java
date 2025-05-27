@@ -5,26 +5,28 @@ import java.util.Objects;
 public class Artisti {
     private int id;
     private String nome;
-    private String cognome;
+    private String nazionalita;
     private String genere;
     private int giorno_nascita;
     private int mese_nascita;
     private int anno_nascita;
     private String descrizione;
     private String immagine1;
+    private String immagine2;
 
     public Artisti() {
     }
 
-    public Artisti(String nome, String cognome, String genere, int giorno_nascita, int mese_nascita, int anno_nascita, String descrizione, String immagine1) {
+    public Artisti(String nome, String nazionalita, String genere, int giorno_nascita, int mese_nascita, int anno_nascita, String descrizione, String immagine1, String immagine2) {
         this.nome = nome;
-        this.cognome = cognome;
+        this.nazionalita = nazionalita;
         this.genere = genere;
         this.giorno_nascita = giorno_nascita;
         this.mese_nascita = mese_nascita;
         this.anno_nascita = anno_nascita;
         this.descrizione = descrizione;
         this.immagine1 = immagine1;
+        this.immagine2 = immagine2;
     }
 
     public int getId() {
@@ -43,12 +45,12 @@ public class Artisti {
         this.nome = nome;
     }
 
-    public String getCognome() {
-        return cognome;
+    public String getNazionalita() {
+        return nazionalita;
     }
 
-    public void setCognome(String cognome) {
-        this.cognome = cognome;
+    public void setNazionalita(String nazionalita) {
+        this.nazionalita = nazionalita;
     }
 
     public String getGenere() {
@@ -99,11 +101,19 @@ public class Artisti {
         this.immagine1 = immagine1;
     }
 
+    public String getImmagine2() {
+        return immagine2;
+    }
+
+    public void setImmagine2(String immagine2) {
+        this.immagine2 = immagine2;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Artisti artisti = (Artisti) o;
-        return id == artisti.id && giorno_nascita == artisti.giorno_nascita && Objects.equals(nome, artisti.nome) && Objects.equals(cognome, artisti.cognome) && Objects.equals(genere, artisti.genere) && Objects.equals(mese_nascita, artisti.mese_nascita) && Objects.equals(anno_nascita, artisti.anno_nascita) && Objects.equals(descrizione, artisti.descrizione) && Objects.equals(immagine1, artisti.immagine1);
+        return id == artisti.id && giorno_nascita == artisti.giorno_nascita && mese_nascita == artisti.mese_nascita && anno_nascita == artisti.anno_nascita && Objects.equals(nome, artisti.nome) && Objects.equals(nazionalita, artisti.nazionalita) && Objects.equals(genere, artisti.genere) && Objects.equals(descrizione, artisti.descrizione) && Objects.equals(immagine1, artisti.immagine1) && Objects.equals(immagine2, artisti.immagine2);
     }
 
     @Override
@@ -111,13 +121,14 @@ public class Artisti {
         return "Artisti{" +
                 "id=" + id +
                 ", nome='" + nome + '\'' +
-                ", cognome='" + cognome + '\'' +
+                ", nazionalita='" + nazionalita + '\'' +
                 ", genere='" + genere + '\'' +
                 ", giorno_nascita=" + giorno_nascita +
-                ", mese_nascita='" + mese_nascita + '\'' +
-                ", anno_nascita='" + anno_nascita + '\'' +
+                ", mese_nascita=" + mese_nascita +
+                ", anno_nascita=" + anno_nascita +
                 ", descrizione='" + descrizione + '\'' +
                 ", immagine1='" + immagine1 + '\'' +
+                ", immagine2='" + immagine2 + '\'' +
                 '}';
     }
 }
