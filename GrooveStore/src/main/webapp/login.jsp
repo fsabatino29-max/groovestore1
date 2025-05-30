@@ -4,6 +4,7 @@
     <title>Login</title>
     <link rel="stylesheet" href="./css/login.css">
     <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
 
@@ -13,10 +14,10 @@
     </div>
 
     <label for="username">Username</label>
-    <input type="text" placeholder="Inserire l'email" id="username">
+    <input type="text" placeholder="Inserire l'email" id="username" required>
 
     <label for="password">Password</label>
-    <input type="password" placeholder="Inserire la password" id="password">
+    <input type="password" placeholder="Inserire la password" id="password" required>
 
     <button type="submit">Log In</button>
 
