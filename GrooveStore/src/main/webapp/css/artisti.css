@@ -1,0 +1,113 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Righteous', sans-serif;
+    background-color: #ffffff;
+    color: #4C2C1E;
+}
+
+.content {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Hero section */
+.hero {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 2rem auto;
+    max-width: 400px;
+    background-color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 30px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    font-family: 'Righteous', sans-serif;
+    flex: 1;
+    font-size: 1rem;
+    background: none;
+}
+
+.search-box button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #D97730;
+    transition: color 0.3s ease;
+}
+
+.search-box button:hover {
+    color: #4C2C1E;
+}
+
+.search-box img {
+    width: 20px;
+    height: 20px;
+}
+
+/* Artist grid */
+.artist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 2rem;
+}
+
+.artist-card {
+    background-color: #fff;
+    border-radius: 1rem;
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    cursor: pointer;
+}
+
+.artist-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.artist-card h3 {
+    font-size: 1.1rem;
+    padding: 1rem;
+}
+
+.artist-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.no-results {
+    text-align: center;
+    color: #4C2C1E;
+    font-size: 1.2rem;
+    margin-top: 2rem;
+}
+

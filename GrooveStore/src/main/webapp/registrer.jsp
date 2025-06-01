@@ -17,7 +17,9 @@
 <div class="form">
     <form>
         <div class="logo">
-            <img src="images/logo_GrooveStore.png" width="200" height="115">
+            <a href="index.jsp">
+                <img src="images/logo_GrooveStore.png" width="200" height="115">
+            </a>
         </div>
 
         <div class="row">

@@ -10,7 +10,9 @@
 
 <form>
     <div class="logo">
-        <img src="images/logo_GrooveStore.png" width="200" height="115">
+        <a href="index.jsp">
+            <img src="images/logo_GrooveStore.png" width="200" height="115">
+        </a>
     </div>
 
     <label for="username">Username</label>
