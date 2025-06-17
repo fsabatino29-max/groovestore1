@@ -15,7 +15,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
-
 <nav>
     <div class="nav-container">
     <!-- Colonna a sinistra con logo -->
@@ -36,7 +35,21 @@
     <!-- Colonna a destra per profilo e carrello -->
         <div class="nav-right">
             <a href="#"><i class="fas fa-shopping-cart"></i></a>
-            <a href="login.jsp"><i class="fas fa-user"></i></a>
+            <%
+                if(session.getAttribute("utente") != null){
+                    %>
+                    <a href="areaRiservataUtente.jsp"><i class="fas fa-user"></i></a>
+            <%
+                }else if(session.getAttribute("admin") != null){
+            %>
+                    <a href="areaRiservataAdmin.jsp"><i class="fas fa-user"></i></a>
+            <%
+                }else{
+            %>
+                <a href="login.jsp"><i class="fas fa-user"></i></a>
+            <%
+                }
+            %>
         </div>
     </div>
 </nav>

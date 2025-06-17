@@ -222,4 +222,28 @@ public class QuerySelect {
 
         return vinili;
     }
+
+    public ArrayList<CardHome> getVinileArtista() throws SQLException {
+        String query = "SELECT A.Nome_Artista,V.Nome,V.Genere,V.Prezzo,V.Quantita,V.Immagine1 " +
+                "FROM artisti as A INNER JOIN produrre2 as p on A.Id_Artista = p.Id_Artista " +
+                "INNER JOIN vinile as v on p.Id_vinile = v.Id_vinile";
+
+        ResultSet rs = select.select(query);
+        ArrayList<CardHome> cards = new ArrayList<>();
+
+        while (rs.next()){
+            CardHome ch = new CardHome();
+            ch.setNomeArtista(rs.getString(1));
+            ch.setNomeVinile(rs.getString(2));
+            ch.setGenereVinile(rs.getString(3));
+            ch.setPrezzo(rs.getDouble(4));
+            ch.setQuantita(rs.getInt(5));
+            ch.setImmagine1(rs.getString(6));
+
+            cards.add(ch);
+        }
+
+        return cards;
+    }
+
 }

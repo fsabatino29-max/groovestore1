@@ -1,0 +1,58 @@
+<%@ page import="model.bean.Vinile" %>
+<%@ page import="model.bean.CardHome" %><%--
+  Created by IntelliJ IDEA.
+  User: casor
+  Date: 13/06/2025
+  Time: 10:05
+  To change this template use File | Settings | File Templates.
+--%>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<html>
+<head>
+    <title>Card</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/card.css">
+</head>
+<body>
+
+<%
+    //Riprendo un vinile dall'array di vinili massimi perchè è salvato nella request
+    CardHome cardHome = (CardHome) request.getAttribute("card");
+%>
+
+<div class="card">
+    <div class="badge">
+        <button class="btn1">
+            <svg class="heart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M225.8 468.2l-2.5-2.3L48.1 303.2C17.4 274.7 0 234.7 0 192.8l0-3.3c0-70.4 50-130.8 119.2-144C158.6 37.9 198.9 47 231 69.6c9 6.4 17.4 13.8 25 22.3c4.2-4.8 8.7-9.2 13.5-13.3c3.7-3.2 7.5-6.2 11.5-9c0 0 0 0 0 0C313.1 47 353.4 37.9 392.8 45.4C462 58.6 512 119.1 512 189.5l0 3.3c0 41.9-17.4 81.9-48.1 110.4L288.7 465.9l-2.5 2.3c-8.2 7.6-19 11.9-30.2 11.9s-22-4.2-30.2-11.9zM239.1 145c-.4-.3-.7-.7-1-1.1l-17.8-20-.1-.1s0 0 0 0c-23.1-25.9-58-37.7-92-31.2C81.6 101.5 48 142.1 48 189.5l0 3.3c0 28.5 11.9 55.8 32.8 75.2L256 430.7 431.2 268c20.9-19.4 32.8-46.7 32.8-75.2l0-3.3c0-47.3-33.6-88-80.1-96.9c-34-6.5-69 5.4-92 31.2c0 0 0 0-.1 .1s0 0-.1 .1l-17.8 20c-.3 .4-.7 .7-1 1.1c-4.5 4.5-10.6 7-16.9 7s-12.4-2.5-16.9-7z"/></svg>
+        </button>
+    </div>
+    <div class="tilt">
+        <div class="img"><img
+                src="<%=cardHome.getImmagine1() %>" alt="Vinile"></div>
+    </div>
+    <div class="info">
+        <div class="cat">Genere: <%=cardHome.getGenereVinile() %></div>
+        <h2 class="title"><%=cardHome.getNomeVinile() %></h2>
+        <p class="desc"><%=cardHome.getNomeArtista() %></p>
+        <div class="bottom">
+            <div class="price">
+                <!-- <span class="old">$2,499</span> -->
+                <span class="new">€<%=cardHome.getPrezzo() %></span>
+            </div>
+            <button class="btn">
+                <span>Add to Cart</span>
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2">
+                    <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <path d="M16 10a4 4 0 01-8 0"/>
+                </svg>
+            </button>
+        </div>
+        <div class="meta">
+            <div class="stock">In Stock: <%=cardHome.getQuantita() %></div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

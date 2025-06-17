@@ -15,7 +15,7 @@
 </head>
 <body>
 <div class="form">
-    <form>
+    <form action="register-servlet" method="post">
         <div class="logo">
             <a href="index.jsp">
                 <img src="images/logo_GrooveStore.png" width="200" height="115">
@@ -25,36 +25,36 @@
         <div class="row">
             <div class="column">
                 <label for="nome">Nome</label>
-                <input type="text" placeholder="Inserire il nome" id="nome" required>
+                <input type="text" placeholder="Inserire il nome" id="nome" name="nome" required>
                 <br>
                 <label for="compleanno">Data di nascuta</label>
-                <input type="date" id="compleanno" required>
+                <input type="date" id="compleanno" name="compleanno" required>
                 <br>
                 <label for="citta">Città</label>
-                <input type="text" placeholder="Inserire città di residenza" id="citta" required>
+                <input type="text" placeholder="Inserire città di residenza" id="citta" name="citta" required>
                 <br>
                 <label for="cap">CAP</label>
-                <input type="text" placeholder="Inserire il CAP" id="cap" required>
+                <input type="text" placeholder="Inserire il CAP" id="cap" name="cap" required>
                 <br>
                 <label for="email">E-Mail</label>
-                <input type="email" placeholder="Inserisci l'email" id="email" required>
+                <input type="email" placeholder="Inserisci l'email" id="email" name="email" required>
             </div>
             <div class="divider"></div>
             <div class="column">
                 <label for="cognome">Cognome</label>
-                <input type="text" placeholder="Inserire il cognome" id="cognome" required>
+                <input type="text" placeholder="Inserire il cognome" id="cognome" name="cognome" required>
                 <br>
                 <label for="telefono">Telefono</label>
-                <input type="text" placeholder="Inserire il numero di telefono" id="telefono" required>
+                <input type="text" placeholder="Inserire il numero di telefono" id="telefono" name="telefono" required>
                 <br>
                 <label for="via">Via</label>
-                <input type="text" placeholder="Inserire la via" id="via" required>
+                <input type="text" placeholder="Inserire la via" id="via" name="via" required>
                 <br>
                 <label for="provincia">Provincia</label>
-                <input type="text" placeholder="Inserire la provincia" id="provincia" required>
+                <input type="text" placeholder="Inserire la provincia" id="provincia" name="provincia" required>
                 <br>
                 <label for="password">Password</label>
-                <input type="password" placeholder="Inserire la password" id="password"
+                <input type="password" placeholder="Inserire la password" id="password" name="password"
                        pattern="^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&\-_])[A-Za-z\d@$!%*?&\-_]{8,}$"
                        title="La password deve essere di almeno 8 caratteri e deve contenere almeno un carattere maiuscolo, un numero e un carattere speciale"
                        required>
