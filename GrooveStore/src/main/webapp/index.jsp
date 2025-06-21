@@ -18,6 +18,7 @@
 <body style="background-color: white">
 <%@ include file="navbar.jsp" %>
 
+
 <%
     String popupMessage = (String) request.getAttribute("message");
     if (popupMessage != null) {
@@ -106,6 +107,8 @@
 
     </div>
 </div>
+<%@ include file="footer.jsp" %>
+
 <script>
     let slideIndex = 0;
     let slides = document.getElementsByClassName("mySlides");

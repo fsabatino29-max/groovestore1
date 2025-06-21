@@ -7,12 +7,15 @@
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ include file="navbar.jsp" %>
+<%@ page import="java.sql.*, java.util.*, model.bean.Artisti, model.sql.Connessione, model.query.QuerySelect" %>
+
 <html>
 <head>
     <title>Artisti - GrooveStore</title>
+    <link rel="stylesheet" href="./css/card.css">
     <link rel="stylesheet" href="./css/artisti.css">
     <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"> <!-- lente di ingrandimento -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
@@ -29,27 +32,29 @@
         </div>
     </section>
 
-    <section class="artist-grid">
-        <div class="artist-card" data-name="Kendrick Lamar">
-            <img src="images/" alt="Artista 1">
-            <h3>Kendrick Lamar</h3>
-        </div>
-        <div class="artist-card" data-name="Vasco Rossi">
-            <img src="images/" alt="Artista 2">
-            <h3>Vasco Rossi</h3>
-        </div>
-        <div class="artist-card" data-name="Geolier">
-            <img src="images/" alt="Geolier">
-            <h3>Geolier</h3>
-        </div>
-        <div class="artist-card" data-name="Luche">
-            <img src="images/" alt="Artista 4">
-            <h3>Luche</h3>
-        </div>
+    <div class="artist-grid">
+        <%
+            Connessione c = new Connessione();
+            Connection conn = c.connessione();
+            QuerySelect qs = new QuerySelect(conn);
 
-    </section>
+            ArrayList<Artisti> artisti = new ArrayList<>();
+            try {
+                artisti = qs.getAllArtisti();
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+
+            for (Artisti artista : artisti) {
+                request.setAttribute("artista", artista);
+        %>
+        <jsp:include page="artist-card.jsp"/>
+        <% } %>
+    </div>
+
     <p id="noResults" class="no-results" style="display: none;">Nessun artista trovato.</p>
 </main>
+<%@ include file="footer.jsp" %>
 
 <script>
     const searchInput = document.getElementById("searchInput");
@@ -70,13 +75,12 @@
             }
         });
 
-        // Mostra/nasconde il messaggio "nessun artista trovato"
         noResults.style.display = matchFound ? "none" : "block";
     });
 </script>
 
-
 </body>
 </html>
+
 
 

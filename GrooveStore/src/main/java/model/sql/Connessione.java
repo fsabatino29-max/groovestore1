@@ -14,7 +14,7 @@ public class Connessione {
 
             String url = "jdbc:mysql://127.0.0.1:3306/groovestore?serverTimezone=UTC";
             String username = "root";
-            String password = "localhost00";
+            String password = "Benedetta06!";
 
             con = DriverManager.getConnection(url, username, password);
 

@@ -71,21 +71,16 @@ body {
     height: 20px;
 }
 
-/* Artist grid */
-.artist-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 2rem;
-}
-
 .artist-card {
     background-color: #fff;
     border-radius: 1rem;
     overflow: hidden;
     text-align: center;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     cursor: pointer;
+    display: flex;
+    flex-direction: column;
 }
 
 .artist-card img {
@@ -110,4 +105,24 @@ body {
     font-size: 1.2rem;
     margin-top: 2rem;
 }
+
+.artist-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card.artist-card {
+    width: 100%;           /* Rende la card larga il 100% della colonna */
+    margin: 0;             /* Rimuove il margin auto verticale/orizzontale */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05); /* opzionale, da artist-card */
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+
+
 
