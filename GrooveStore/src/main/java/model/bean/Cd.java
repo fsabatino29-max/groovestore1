@@ -98,4 +98,7 @@ public class Cd {
                 ", immagine2='" + immagine2 + '\'' +
                 '}';
     }
+    public String toJSON(){
+        return "{\"IdCd\":\""+id+"\",\"genere\":\""+genere+"\",\"nome\":\""+nome+"\",\"prezzo\":\""+prezzo+"\",\"quantita\":\""+quantita+"\",\"immagine1\":\""+immagine1+"\",\"immagine2\":\""+immagine2+"\"}";
+    }
 }

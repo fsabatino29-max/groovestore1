@@ -48,7 +48,7 @@ public class LoginServlet extends HttpServlet {
         //Setto l'utente in sessione e lo reindirizzo ad una pagina
         String address = "";
         for (Utente u : utenti) {
-            System.out.println(u.toString());
+            //System.out.println(u.toString());
             //Se l'utente è l'admin allora setto la sessione dell'admin
             if ((email.equals("Admin")) && (password.equals("Admin1234"))) {
                 address = "./index.jsp";
@@ -75,6 +75,7 @@ public class LoginServlet extends HttpServlet {
                 }
             }
         }
+
         System.out.println("Address : " + address);
 
         RequestDispatcher dispatcher = req.getRequestDispatcher(address);

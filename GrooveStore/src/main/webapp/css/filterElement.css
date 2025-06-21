@@ -1,0 +1,110 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: 'Righteous',sans-serif;
+}
+
+.conteiner{
+    max-width:75%;
+    height: 100%;
+    background-color: #eaeaea;
+    margin-left: 30px;
+    box-shadow: 0 0 8px 2px #aa8d5e;
+    padding-top: 10px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    margin: auto;
+    max-width: 335px;
+    background-color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 30px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    margin-top: 10px;
+    margin-bottom: 15px ;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    flex: 1;
+    font-size: 1rem;
+    background: none;
+}
+
+.search-box button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.search-icon{
+    width: 20px;
+    height: 20px;
+    transition: color 0.3s ease;
+    fill: #D97730;
+}
+
+.search-icon:hover {
+    fill: #4C2C1E;
+}
+
+.label-search{
+    font-size: 45px;
+    margin: 5%;
+    margin-top: 10px;
+    color: #4C2C1E;
+}
+
+hr.solid {
+    border-top: 2px solid #4C2C1E;
+    margin: auto;
+    width: 75%;
+    height: auto;
+    margin-bottom: 15px;
+
+}
+
+.label-gender{
+    font-size: 30px;
+    margin: 5%;
+    margin-top: 10px;
+    color: #4C2C1E;
+}
+
+.gender{
+    display: flex;
+    align-items: center;
+}
+
+.checkgender{
+    margin: 5%;
+    width: 20px;
+    height: 20px;
+    accent-color: #D97730; /* Cambia il colore del quadratino */
+    cursor: pointer;
+}
+
+.label-price{
+    font-size: 30px;
+    margin: 5%;
+    margin-top: 10px;
+    color: #4C2C1E;
+}
+
+.price{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 0;
+}
+
+.range-price {
+    width: 75%;
+    cursor: pointer;
+    accent-color: #D97730; /* colora il selettore */
+}

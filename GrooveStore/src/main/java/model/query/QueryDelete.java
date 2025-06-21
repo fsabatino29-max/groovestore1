@@ -79,4 +79,26 @@ public class QueryDelete {
         return v;
     }
 
+    public Selezionare1 deleteSelezionare1(int idUtente, int idCd){
+        QuerySelect qs = new QuerySelect(conn);
+        Selezionare1 s1 = new Selezionare1(idUtente, idCd, true);
+
+        String query = "DELETE FROM selezionare1 WHERE Id_Utente=" + idUtente + " and Id_cd = " + idCd;
+        DeleteMYSQL delete = new DeleteMYSQL(conn);
+        delete.delete(query);
+
+        return s1;
+    }
+
+    public Selezionare2 deleteSelezionare2(int idUtente, int idVinile){
+        QuerySelect qs = new QuerySelect(conn);
+        Selezionare2 s2 = new Selezionare2(idUtente, idVinile, true);
+
+        String query = "DELETE FROM selezionare2 WHERE Id_Utente=" + idUtente + " and Id_vinile = " + idVinile;
+        DeleteMYSQL delete = new DeleteMYSQL(conn);
+        delete.delete(query);
+
+        return s2;
+    }
+
 }

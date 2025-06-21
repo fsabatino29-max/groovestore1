@@ -11,6 +11,12 @@ public class Selezionare2 {
         this.preferito = false;
     }
 
+    public Selezionare2(int idUtente, int idVinile, boolean preferito) {
+        this.idUtente = idUtente;
+        this.idVinile = idVinile;
+        this.preferito = preferito;
+    }
+
     public int getIdUtente() {
         return idUtente;
     }

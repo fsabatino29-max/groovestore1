@@ -27,7 +27,7 @@
     <!-- Colonna centrale con menu centrale -->
     <div class="menu">
         <a href="artisti.jsp">Artisti</a>
-        <a href="#">CD</a>
+        <a href="cd.jsp">CD</a>
         <a href="#">Vinili</a>
         <a href="#">Accessori</a>
     </div>

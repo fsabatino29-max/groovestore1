@@ -11,7 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>Groove Store</title>
     <link rel="navbar" href="./navbar.jsp">
-    <link rel="card" href="./card.jsp">
+    <link rel="card" href="card.jsp">
     <link rel="stylesheet" href="./css/index.css">
 </head>
 
@@ -102,7 +102,7 @@
             for (CardHome cardHome : massimeCards) {
                 request.setAttribute("card", cardHome);
         %>
-        <jsp:include page="card.jsp"/>
+                    <jsp:include page="card.jsp"/>
         <% } %>
 
     </div>

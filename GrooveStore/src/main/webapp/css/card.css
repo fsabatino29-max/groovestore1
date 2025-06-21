@@ -169,6 +169,17 @@
     fill:red;
 }
 
+.heart2{
+    width: 20px;
+    height: auto;
+    transition: fill 0.3s;
+    fill:red;
+}
+
+.heart2:hover{
+    fill:black;
+}
+
 .icon {
     transition: transform .3s
 }
@@ -190,6 +201,57 @@
     font-weight: 600;
     color: #22C55E
 }
+
+.cardCd{
+    width: 260px;
+    height: auto;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .1);
+    transition: .3s;
+    font-family: 'Righteous', sans-serif;
+    margin: 20px 20px auto;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer
+}
+
+.cardCd:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .15)
+}
+
+.badgeCd{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: white;
+    color: #fff;
+    padding: 5px 10px;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .2);
+    z-index: 10
+}
+
+.titleCd {
+    font-size: 18px;
+    font-weight: 700;
+    color: #18181B;
+    margin: 0 0 10px;
+    letter-spacing: -.5px;
+    height: 44px;
+}
+
+
+.infoCd{
+    padding: 20px;
+}
+
+
 
 @media (max-width: 400px) {
     .card {
