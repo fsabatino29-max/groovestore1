@@ -12,6 +12,13 @@
     <link rel="stylesheet" href="./css/filterElement.css">
 </head>
 <body>
+<%
+    Connessione c2 = new Connessione();
+    Connection conn2 = c2.connessione();
+    QuerySelect qs2 = new QuerySelect(conn2);
+
+    ArrayList<String> generi = qs2.getDistinctAllGenere();
+%>
 <div class="conteiner">
     <label for="searchInput" class="label-search">Cerca</label>
     <div class="search-box">
@@ -28,9 +35,16 @@
     <hr class="solid">
     <label for="gender" class="label-gender">Genere</label>
     <div class="gender">
-        <input type="checkbox" class="checkgender" name="checkbox" id="checkbox" value="1">
-        <label for="checkbox" style="color: #4C2C1E; font-size: 18px">valore 1</label>
+        <% for(String s : generi){
+
+        %>
+        <input type="checkbox" class="checkgender" name="genere" id="<%=s%>" value="<%=s%>" onchange="onlyOne(this)">
+        <label for="<%=s%>" style="color: #4C2C1E; font-size: 18px; vertical-align: text-bottom"><%=s%></label>
         <br>
+        <%
+            }
+        %>
+
     </div>
     <hr class="solid">
     <label for="price" class="label-price">Prezzo: <span id="priceValue">25</span>€</label>
@@ -45,5 +59,13 @@
     }
 </script>
 
+<script>
+    function onlyOne(checkbox) {
+        const checkboxes = document.getElementsByName('genere');
+        checkboxes.forEach(cb => {
+            if (cb !== checkbox) cb.checked = false;
+        });
+    }
+</script>
 </body>
 </html>

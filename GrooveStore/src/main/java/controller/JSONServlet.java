@@ -53,17 +53,19 @@ public class JSONServlet extends HttpServlet{
             return;
         }
 
-        System.out.println(cdsfiltrati.get(0).toString());
-
-        // Costruzione della risposta JSON manualmente
-        response.getWriter().append("[");
-        for (int i = 0; i < cdsfiltrati.size(); i++) {
-            response.getWriter().append(cdsfiltrati.get(i).toJSON());
-            if (i != cdsfiltrati.size() - 1) {
-                response.getWriter().append(",");
+        if(cdsfiltrati.isEmpty()){
+            response.getWriter().write("[]");
+        }else{
+            System.out.println(cdsfiltrati.get(0).toString());
+            // Costruzione della risposta JSON manualmente
+            response.getWriter().append("[");
+            for (int i = 0; i < cdsfiltrati.size(); i++) {
+                response.getWriter().append(cdsfiltrati.get(i).toJSON());
+                if (i != cdsfiltrati.size() - 1) {
+                    response.getWriter().append(",");
+                }
             }
+            response.getWriter().append("]");
         }
-        response.getWriter().append("]");
     }
-
 }

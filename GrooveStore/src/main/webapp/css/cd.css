@@ -13,8 +13,6 @@
 }
 
 .column1{
-    position: sticky;
-    top: 0; /* distanza dal bordo superiore */
     align-self: flex-start;
     width: 50%;
     height: auto;

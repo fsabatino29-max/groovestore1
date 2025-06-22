@@ -31,6 +31,7 @@
             <h1>Scopri i CD</h1>
             <p>Esplora la nostra collezione dei migliori CD</p>
             <hr class="a">
+            <div id="hidden"></div>
         </div>
         <div class="cards" id="cards" style="display: ruby">
             <%
@@ -59,10 +60,12 @@
     if (session.getAttribute("utente") == null) {
 %>
 <script src="js/ricerca1.js"></script>
+<script src="js/genderFilterCd.js"></script>
 <%
 } else {
 %>
 <script src="js/ricerca2.js"></script>
+<script src="js/genderFilterCd2.js"></script>
 <%
     }
 %>

@@ -106,8 +106,8 @@ QuerySelect qs = new QuerySelect(conn);
 
   </div>
   <div class="tilt">
-    <div class="img"><img
-            src="<%=cardCd.getImmagine1() %>" alt="Vinile"></div>
+    <div class="img"><a href=areaRiservataAdmin.jsp><img
+      src="<%=cardCd.getImmagine1() %>" alt="Vinile"></a></div>
   </div>
   <div class="info">
     <div class="cat">Genere: <%=cardCd.getGenereCd() %>

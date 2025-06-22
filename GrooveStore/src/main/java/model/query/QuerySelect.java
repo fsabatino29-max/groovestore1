@@ -446,51 +446,118 @@ public class QuerySelect {
         return cards;
     }
 
-    public CardPreferiti getCardPreferitiByUtente(int idUtente, int idCd) throws SQLException {
-        String query = "SELECT a.Nome_Artista, cd.Nome, cd.Genere, cd.Prezzo, cd.Quantita,cd.Immagine1,cd.Immagine2, s1.Id_Utente, s1.Id_cd, s1.Preferito FROM cd " +
-                "INNER JOIN groovestore.produrre1 p on cd.Id_cd = p.Id_cd " +
-                "INNER JOIN groovestore.artisti a on p.Id_Artista = a.Id_Artista " +
-                "INNER JOIN groovestore.selezionare1 s1 on cd.Id_cd = s1.Id_cd " +
-                "WHERE Id_Utente = " + idUtente + " And p.Id_cd = " + idCd;
+    public ArrayList<String> getDistinctAllGenere() throws SQLException {
+        String query = "Select distinct Genere from cd";
+        ResultSet rs = select.select(query);
+        ArrayList<String> gen = new ArrayList<>();
+
+        while (rs.next()){
+            String s = rs.getString(1);
+            gen.add(s);
+        }
+        return gen;
+    }
+
+    public ArrayList<CardCd> getCdByGenere(String genere) throws SQLException {
+        String query = "SELECT a.Nome_Artista,c.Nome,c.Genere,c.Prezzo,c.Quantita,c.Immagine1,c.Immagine2 " +
+                "FROM artisti as a INNER JOIN produrre1 as p on a.Id_Artista = p.Id_Artista " +
+                "INNER JOIN cd as c on p.Id_cd = c.Id_cd " +
+                "WHERE c.Genere = '" + genere + "'";
+        ResultSet rs = select.select(query);
+        ArrayList<CardCd> cards = new ArrayList<>();
+
+        while (rs.next()) {
+            CardCd ch = new CardCd();
+            ch.setNomeArtista(rs.getString(1));
+            ch.setNomeCd(rs.getString(2));
+            ch.setGenereCd(rs.getString(3));
+            ch.setPrezzo(rs.getDouble(4));
+            ch.setQuantita(rs.getInt(5));
+            ch.setImmagine1(rs.getString(6));
+            ch.setImmagine2(rs.getString(7));
+
+            cards.add(ch);
+        }
+        return cards;
+    }
+
+    public ArrayList<CardCd> getCdByAllGenere() throws SQLException {
+        String query = "SELECT a.Nome_Artista,c.Nome,c.Genere,c.Prezzo,c.Quantita,c.Immagine1,c.Immagine2 " +
+                "FROM artisti as a INNER JOIN produrre1 as p on a.Id_Artista = p.Id_Artista " +
+                "INNER JOIN cd as c on p.Id_cd = c.Id_cd ";
+        ResultSet rs = select.select(query);
+        ArrayList<CardCd> cards = new ArrayList<>();
+
+        while (rs.next()) {
+            CardCd ch = new CardCd();
+            ch.setNomeArtista(rs.getString(1));
+            ch.setNomeCd(rs.getString(2));
+            ch.setGenereCd(rs.getString(3));
+            ch.setPrezzo(rs.getDouble(4));
+            ch.setQuantita(rs.getInt(5));
+            ch.setImmagine1(rs.getString(6));
+            ch.setImmagine2(rs.getString(7));
+
+            cards.add(ch);
+        }
+        return cards;
+    }
+
+    public ArrayList<CardPreferiti> getCardPreferitiAllGender(int idUtente) throws SQLException {
+        String query = "SELECT a.Nome_Artista, cd.Nome, cd.Genere, cd.Prezzo, cd.Quantita,cd.Immagine1, cd.Immagine2, cd.Id_cd " +
+                "FROM groovestore.cd AS cd " +
+                "INNER JOIN groovestore.produrre1 AS p ON cd.Id_cd = p.Id_cd " +
+                "INNER JOIN groovestore.artisti AS a ON p.Id_Artista = a.Id_Artista ";
 
         ResultSet rs = select.select(query);
-        CardPreferiti cdf = new CardPreferiti();
-        System.out.println(rs);
+        ArrayList<CardPreferiti> cards = new ArrayList<>();
 
-        if(!rs.isBeforeFirst()){
-            String nome = getArtistiByCd(idCd);
-            System.out.println("NOME: " + nome);
-            cdf.setNomeArtista(nome);
-
-            Cd cd = getCdById(idCd);
-            cdf.setNomeCd(cd.getNome());
-            cdf.setGenereCd(cd.getGenere());
-            cdf.setPrezzo(cd.getPrezzo());
-            cdf.setQuantita(cd.getQuantita());
-            cdf.setImmagine1(cd.getImmagine1());
-            cdf.setImmagine2(cd.getImmagine2());
-
+        while (rs.next()) {
+            CardPreferiti cdf = new CardPreferiti();
+            cdf.setNomeArtista(rs.getString(1));
+            cdf.setNomeCd(rs.getString(2));
+            cdf.setGenereCd(rs.getString(3));
+            cdf.setPrezzo(rs.getDouble(4));
+            cdf.setQuantita(rs.getInt(5));
+            cdf.setImmagine1(rs.getString(6));
+            cdf.setImmagine2(rs.getString(7));
             cdf.setIdUtente(idUtente);
-            cdf.setIdCd(idCd);
+            cdf.setIdCd(rs.getInt(8));
             cdf.setPreferito(false);
 
-            return cdf;
-        }else{
-            while (rs.next()) {
-                cdf.setNomeArtista(rs.getString(1));
-                cdf.setNomeCd(rs.getString(2));
-                cdf.setGenereCd(rs.getString(3));
-                cdf.setPrezzo(rs.getDouble(4));
-                cdf.setQuantita(rs.getInt(5));
-                cdf.setImmagine1(rs.getString(6));
-                cdf.setImmagine2(rs.getString(7));
-                cdf.setIdUtente(rs.getInt(8));
-                cdf.setIdCd(rs.getInt(9));
-                cdf.setPreferito(rs.getBoolean(10));
-            }
-            return cdf;
+            cards.add(cdf);
         }
+
+        return cards;
     }
 
 
+    public ArrayList<CardPreferiti> getCardPreferitiByGender(int idUtente, String gender) throws SQLException {
+        String query = "SELECT a.Nome_Artista, cd.Nome, cd.Genere, cd.Prezzo, cd.Quantita,cd.Immagine1, cd.Immagine2, cd.Id_cd " +
+                "FROM groovestore.cd AS cd " +
+                "INNER JOIN groovestore.produrre1 AS p ON cd.Id_cd = p.Id_cd " +
+                "INNER JOIN groovestore.artisti AS a ON p.Id_Artista = a.Id_Artista " +
+                "WHERE cd.Genere = '" +gender+ "'";
+
+        ResultSet rs = select.select(query);
+        ArrayList<CardPreferiti> cards = new ArrayList<>();
+
+        while (rs.next()) {
+            CardPreferiti cdf = new CardPreferiti();
+            cdf.setNomeArtista(rs.getString(1));
+            cdf.setNomeCd(rs.getString(2));
+            cdf.setGenereCd(rs.getString(3));
+            cdf.setPrezzo(rs.getDouble(4));
+            cdf.setQuantita(rs.getInt(5));
+            cdf.setImmagine1(rs.getString(6));
+            cdf.setImmagine2(rs.getString(7));
+            cdf.setIdUtente(idUtente);
+            cdf.setIdCd(rs.getInt(8));
+            cdf.setPreferito(false);
+
+            cards.add(cdf);
+        }
+
+        return cards;
+    }
 }
