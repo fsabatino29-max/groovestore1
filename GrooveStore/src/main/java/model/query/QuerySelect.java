@@ -560,4 +560,67 @@ public class QuerySelect {
 
         return cards;
     }
+
+    public int getMaxPrice() throws SQLException {
+        String query = "SELECT MAX(Prezzo) from cd";
+        ResultSet rs = select.select(query);
+        int maxPrice = 0;
+
+        while (rs.next()){
+            maxPrice = rs.getInt(1);
+        }
+        return maxPrice;
+    }
+
+    public ArrayList<CardCd> getCdByPrice(int price) throws SQLException {
+        String query = "SELECT a.Nome_Artista,c.Nome,c.Genere,c.Prezzo,c.Quantita,c.Immagine1,c.Immagine2 " +
+                "FROM artisti as a INNER JOIN produrre1 as p on a.Id_Artista = p.Id_Artista " +
+                "INNER JOIN cd as c on p.Id_cd = c.Id_cd " +
+                "WHERE c.Prezzo <=" + price;
+        ResultSet rs = select.select(query);
+        ArrayList<CardCd> cards = new ArrayList<>();
+
+        while (rs.next()) {
+            CardCd ch = new CardCd();
+            ch.setNomeArtista(rs.getString(1));
+            ch.setNomeCd(rs.getString(2));
+            ch.setGenereCd(rs.getString(3));
+            ch.setPrezzo(rs.getDouble(4));
+            ch.setQuantita(rs.getInt(5));
+            ch.setImmagine1(rs.getString(6));
+            ch.setImmagine2(rs.getString(7));
+
+            cards.add(ch);
+        }
+        return cards;
+    }
+
+    public ArrayList<CardPreferiti> getCdByPricePreferiti(int idUtente,int price) throws SQLException{
+        String query = "SELECT a.Nome_Artista, cd.Nome, cd.Genere, cd.Prezzo, cd.Quantita,cd.Immagine1, cd.Immagine2, cd.Id_cd " +
+                "FROM groovestore.cd AS cd " +
+                "INNER JOIN groovestore.produrre1 AS p ON cd.Id_cd = p.Id_cd " +
+                "INNER JOIN groovestore.artisti AS a ON p.Id_Artista = a.Id_Artista " +
+                "WHERE cd.Prezzo <=" + price;
+        ResultSet rs = select.select(query);
+        ArrayList<CardPreferiti> cards = new ArrayList<>();
+
+        while (rs.next()) {
+            CardPreferiti cdf = new CardPreferiti();
+            cdf.setNomeArtista(rs.getString(1));
+            cdf.setNomeCd(rs.getString(2));
+            cdf.setGenereCd(rs.getString(3));
+            cdf.setPrezzo(rs.getDouble(4));
+            cdf.setQuantita(rs.getInt(5));
+            cdf.setImmagine1(rs.getString(6));
+            cdf.setImmagine2(rs.getString(7));
+            cdf.setIdUtente(idUtente);
+            cdf.setIdCd(rs.getInt(8));
+            cdf.setPreferito(false);
+
+            cards.add(cdf);
+        }
+
+        return cards;
+    }
+
 }

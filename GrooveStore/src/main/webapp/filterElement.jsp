@@ -44,15 +44,22 @@
         <%
             }
         %>
-
+        <%
+            int maxPrice = 0;
+            try {
+                maxPrice = qs2.getMaxPrice();
+                System.out.println(maxPrice);
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }%>
+        </div>
+        <hr class="solid">
+        <label for="price" class="label-price">Prezzo: <span id="priceValue"><%=(maxPrice/2)+1%></span>€</label>
+        <div class="price">
+            <input type="range" id="price" name="price" class="range-price" min="0" max="<%=maxPrice+1%>" oninput="updatePrice(this.value)">
+            <br>
+        </div>
     </div>
-    <hr class="solid">
-    <label for="price" class="label-price">Prezzo: <span id="priceValue">25</span>€</label>
-    <div class="price">
-        <input type="range" id="price" class="range-price" min="0" max="50" value="25" oninput="updatePrice(this.value)">
-        <br>
-    </div>
-</div>
 <script>
     function updatePrice(value) {
         document.getElementById('priceValue').textContent = value;

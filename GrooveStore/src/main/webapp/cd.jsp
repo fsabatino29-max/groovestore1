@@ -61,14 +61,17 @@
 %>
 <script src="js/ricerca1.js"></script>
 <script src="js/genderFilterCd.js"></script>
+<script src="js/priceFilterCd.js"></script>
 <%
 } else {
 %>
 <script src="js/ricerca2.js"></script>
 <script src="js/genderFilterCd2.js"></script>
+<script src="js/priceFilterCd2.js"></script>
 <%
     }
 %>
 
+<%@include file="footer.jsp"%>
 </body>
 </html>
