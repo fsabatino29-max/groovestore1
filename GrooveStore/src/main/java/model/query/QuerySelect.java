@@ -5,6 +5,7 @@ import model.sql.SelectMYSQL;
 
 import java.awt.*;
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -531,6 +532,28 @@ public class QuerySelect {
         return cards;
     }
 
+    public ArrayList<Vinile> getCardViniliByArtistaId(int idArtista) throws SQLException {
+        String sql = "SELECT v.* FROM vinile v JOIN produrre2 p ON v.Id_Vinile = p.Id_Vinile WHERE p.Id_Artista = ?";
+        ArrayList<Vinile> vinili = new ArrayList<>();
+
+        PreparedStatement ps = conn.prepareStatement(sql);
+        ps.setInt(1, idArtista);
+        ResultSet rs = ps.executeQuery();
+
+        while (rs.next()) {
+            Vinile v = new Vinile();
+            v.setId(rs.getInt("Id_Vinile"));
+            v.setNome(rs.getString("Nome"));
+            v.setGenere(rs.getString("Genere"));
+            v.setPrezzo(rs.getDouble("Prezzo"));
+            v.setQuantita(rs.getInt("Quantita"));
+            v.setImmagine1(rs.getString("Immagine1"));
+            vinili.add(v);
+        }
+
+        return vinili;
+    }
+
 
     public ArrayList<CardPreferiti> getCardPreferitiByGender(int idUtente, String gender) throws SQLException {
         String query = "SELECT a.Nome_Artista, cd.Nome, cd.Genere, cd.Prezzo, cd.Quantita,cd.Immagine1, cd.Immagine2, cd.Id_cd " +
@@ -623,4 +646,26 @@ public class QuerySelect {
         return cards;
     }
 
+    public ArrayList<Cd> getCardCdByArtistaId(int idArtista) throws SQLException {
+        String sql = "SELECT c.* FROM cd c JOIN produrre1 p ON c.Id_Cd = p.Id_Cd WHERE p.Id_Artista = ?";
+        ArrayList<Cd> cds = new ArrayList<>();
+
+        PreparedStatement ps = conn.prepareStatement(sql);
+        ps.setInt(1, idArtista);
+        ResultSet rs = ps.executeQuery();
+
+        while (rs.next()) {
+            Cd v = new Cd();
+            v.setId(rs.getInt("Id_cd"));
+            v.setNome(rs.getString("Nome"));
+            v.setGenere(rs.getString("Genere"));
+            v.setPrezzo(rs.getDouble("Prezzo"));
+            v.setQuantita(rs.getInt("Quantita"));
+            v.setImmagine1(rs.getString("Immagine1"));
+            v.setImmagine1(rs.getString("Immagine2"));
+            cds.add(v);
+        }
+
+        return cds;
+    }
 }

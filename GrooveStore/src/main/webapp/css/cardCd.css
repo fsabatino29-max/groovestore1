@@ -9,12 +9,12 @@
     margin: 20px 20px auto;
     overflow: hidden;
     position: relative;
-    cursor: pointer
+    cursor: pointer;
 }
 
 .card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, .15)
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .15);
 }
 
 .badge{
