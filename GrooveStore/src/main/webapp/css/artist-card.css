@@ -1,0 +1,60 @@
+.artist-card{
+    width: 260px;
+    height: auto;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .1);
+    transition: .3s;
+    font-family: 'Righteous', sans-serif;
+    margin: 20px 20px auto;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+}
+
+.artist-card:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .15);
+}
+
+.tilt {
+    overflow: hidden
+}
+
+.img {
+    height: 200px;
+    overflow: hidden
+}
+
+.img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s
+}
+
+.card:hover .img img {
+    transform: scale(1.05)
+}
+
+.info {
+    padding: 20px
+}
+
+.cat {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #71717A;
+    margin-bottom: 5px
+}
+
+.title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #18181B;
+    margin: 0 0 10px;
+    letter-spacing: -.5px;
+    height: 44px;
+}

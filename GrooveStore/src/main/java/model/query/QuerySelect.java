@@ -3,7 +3,6 @@ package model.query;
 import model.bean.*;
 import model.sql.SelectMYSQL;
 
-import java.awt.*;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
