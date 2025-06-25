@@ -48,7 +48,9 @@ document.addEventListener("DOMContentLoaded", function () {
                     <div class="card">
                       <div class="badge">
                         <form action= "` + servlet + `" method="post">
-                          <input type="hidden" name="idCd" value="` + cd.idCd + `"/>
+                          <input type="hidden" name="idCd" value="`+cd.idCd+`"/>
+                          <input type="hidden" name="path" value="null">
+                          <input type="hidden" name="nomeCd" value="null">         
                           <button class="btn1">
                             ` + cuoreSvg + `
                           </button>
@@ -56,7 +58,9 @@ document.addEventListener("DOMContentLoaded", function () {
                       </div>
                       <div class="tilt">
                         <div class="img">
+                          <a href="visualizzaCd.jsp?nomeCd=`+cd.nomeCd+`">
                           <img src=" ` + cd.immagine1 + `" alt="CD">
+                        </a>
                         </div>
                       </div>
                       <div class="info">
