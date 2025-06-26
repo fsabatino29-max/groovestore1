@@ -43,7 +43,9 @@ document.addEventListener("DOMContentLoaded", function () {
                       </div>
                       <div class="tilt">
                         <div class="img">
-                          <img src=" ` + cd.immagine1 + `" alt="CD">
+                          <a href="visualizzaCd.jsp?nomeCd=`+cd.nomeCd+`">
+                            <img src=" ` + cd.immagine1 + `" alt="CD">
+                         </a>
                         </div>
                       </div>
                       <div class="info">

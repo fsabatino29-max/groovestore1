@@ -154,8 +154,6 @@ button {
     gap: 6px;
     transition: .3s;
     box-shadow: 0 3px 10px rgba(0, 0, 0, .1);
-    margin-top: 25px;
-    margin-left: 160px;
 }
 
 .btn:hover {
@@ -222,4 +220,34 @@ button {
 
 .heart2:hover{
     fill:black;
+}
+
+.quantita-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: #f4f4f4;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 4px 8px;
+    width: fit-content;
+}
+
+.quantita-input {
+    width: 50px;
+    text-align: center;
+    font-size: 1rem;
+    border: none;
+    background: transparent;
+    outline: none;
+    -moz-appearance: textfield;
+}
+
+.shop-wrapper{
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 10px;
+
 }

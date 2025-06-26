@@ -39,7 +39,9 @@ document.addEventListener("DOMContentLoaded", function () {
                       </div>
                       <div class="tilt">
                         <div class="img">
-                          <img src=" ` + cd.immagine1 + `" alt="CD">
+                         <a href="visualizzaCd.jsp?nomeCd=`+cd.nomeCd+`">
+                            <img src=" ` + cd.immagine1 + `" alt="CD">
+                         </a>
                         </div>
                       </div>
                       <div class="info">
@@ -47,7 +49,9 @@ document.addEventListener("DOMContentLoaded", function () {
                         <h2 class="title">` + cd.nomeCd + `</h2>
                         <p class="desc">` + cd.nomeArtista + `</p>
                         <div class="bottom">
-                          <div class="price"><span class="new">` + "€" + cd.prezzo + `</span></div>
+                          <div class="price">
+                            <span class="new">` + "€" + cd.prezzo + `</span>
+                          </div>
                           <button class="btn">
                             <span>Add to Cart</span>
                             <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"

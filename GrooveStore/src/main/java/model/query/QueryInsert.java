@@ -30,7 +30,8 @@ public class QueryInsert {
 
     public void insertCarrello(Carrello c) {
         InsertMYSQL insert = new InsertMYSQL(conn);
-        String query = "INSERT INTO Carrello(Id_Utente) VALUES (" + c.getIdUtente() + ")";
+        String query = "INSERT INTO Carrello(Id_Carrello,Id_Utente) VALUES (" +c.getIdCarrello() + "," + c.getIdUtente() + ")";
+        System.out.println(query);
         insert.insert(query);
     }
 

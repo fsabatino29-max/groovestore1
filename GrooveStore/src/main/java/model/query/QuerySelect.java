@@ -256,6 +256,64 @@ public class QuerySelect {
         return vinili;
     }
 
+    public ArrayList<Carrello> getAllCarrelli() throws SQLException {
+        String query = "SELECT * FROM Carrello";
+        ResultSet rs = select.select(query);
+        ArrayList<Carrello> carrelli = new ArrayList<>();
+
+        while (rs.next()) {
+            Carrello v = new Carrello(rs.getInt(1), rs.getInt(2));
+            carrelli.add(v);
+        }
+
+        return carrelli;
+    }
+
+    public ArrayList<Contenere1> getAllContenere1() throws SQLException {
+        String query = "SELECT * FROM Contenere1";
+        ResultSet rs = select.select(query);
+        ArrayList<Contenere1> contenere1s = new ArrayList<>();
+
+        while (rs.next()) {
+            Contenere1 c1 = new Contenere1(rs.getInt(1),
+                    rs.getInt(2),
+                    rs.getInt(3),
+                    rs.getInt(4));
+            contenere1s.add(c1);
+        }
+        return contenere1s;
+    }
+
+    public ArrayList<Contenere2> getAllContenere2() throws SQLException {
+        String query = "SELECT * FROM Contenere2";
+        ResultSet rs = select.select(query);
+        ArrayList<Contenere2> contenere2s = new ArrayList<>();
+
+        while (rs.next()) {
+            Contenere2 c1 = new Contenere2(rs.getInt(1),
+                    rs.getInt(2),
+                    rs.getInt(3),
+                    rs.getInt(4));
+            contenere2s.add(c1);
+        }
+        return contenere2s;
+    }
+
+    public ArrayList<Contenere3> getAllContenere3() throws SQLException {
+        String query = "SELECT * FROM Contenere3";
+        ResultSet rs = select.select(query);
+        ArrayList<Contenere3> contenere3s = new ArrayList<>();
+
+        while (rs.next()) {
+            Contenere3 c1 = new Contenere3(rs.getInt(1),
+                    rs.getInt(2),
+                    rs.getInt(3),
+                    rs.getInt(4));
+            contenere3s.add(c1);
+        }
+        return contenere3s;
+    }
+
     public ArrayList<Selezionare1> getAllSelezionare1() throws SQLException {
         String query = "SELECT * FROM selezionare1";
         ResultSet rs = select.select(query);
@@ -666,5 +724,27 @@ public class QuerySelect {
         }
 
         return cds;
+    }
+
+    public ArrayList<CarrelloContenere1Cd> visuallizzaContenutoCarrelloCd(int idUtente) throws SQLException {
+        String query = "SELECT c.Nome, c.Genere, c.Prezzo, c.Quantita, c.Immagine1, c.Immagine2, c2.Qta_cd " +
+                "FROM carrello AS car " +
+                "INNER JOIN groovestore.contenere1 AS c2 ON car.Id_Carrello = c2.Id_Carrello AND car.Id_Utente = c2.Id_Utente " +
+                "INNER JOIN groovestore.cd AS c ON c2.Id_cd = c.Id_cd\n" +
+                "WHERE car.Id_Utente= " + idUtente;
+        ResultSet rs = select.select(query);
+        ArrayList<CarrelloContenere1Cd> carCd = new ArrayList<>();
+
+        while (rs.next()){
+            CarrelloContenere1Cd c = new CarrelloContenere1Cd();
+            c.setNomeCd(rs.getString(1));
+            c.setGenereCd(rs.getString(2));
+            c.setPrezzo(rs.getDouble(3));
+            c.setQuantita(rs.getInt(4));
+            c.setImmagine1(rs.getString(5));
+            c.setImmagine2(rs.getString(6));
+            carCd.add(c);
+        }
+        return carCd;
     }
 }

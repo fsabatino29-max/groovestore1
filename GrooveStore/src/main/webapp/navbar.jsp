@@ -34,7 +34,10 @@
 
     <!-- Colonna a destra per profilo e carrello -->
         <div class="nav-right">
-            <a href="#"><i class="fas fa-shopping-cart"></i></a>
+            <button type="button" class="btn3" onclick="openCart()">
+                <i class="fas fa-shopping-cart"></i>
+            </button>
+            </form>
             <%
                 if(session.getAttribute("utente") != null){
                     %>
@@ -53,6 +56,57 @@
         </div>
     </div>
 </nav>
+
+<!-- Overlay che oscura lo sfondo -->
+<div id="cartOverlay" class="cart-overlay"></div>
+
+<!-- Pannello laterale del carrello -->
+<div id="cartSidebar" class="cart-sidebar">
+    <div class="cart-header">
+        <h3>Il tuo Carrello</h3>
+        <button id="closeCart" class="close-btn">&times;</button>
+    </div>
+    <div class="cart-content">
+        <p>Il tuo carrello è attualmente vuoto.</p>
+    </div>
+</div>
+
+<script>
+    const closeCart = document.getElementById("closeCart");
+    const cartSidebar = document.getElementById("cartSidebar");
+    const cartOverlay = document.getElementById("cartOverlay");
+
+    function openCart() {
+        cartSidebar.classList.add("show");
+        cartOverlay.classList.add("show");
+
+        fetch('visualizza-carrello-servlet', {
+            method: 'POST'
+        })
+            .then(response => response.text())
+            .then(data => {
+                document.querySelector(".cart-content").innerHTML = data;
+            })
+            .catch(error => {
+                console.error('Errore nel caricamento del carrello:', error);
+            });
+    }
+
+    function closeCartSidebar() {
+        cartSidebar.classList.remove("show");
+        cartOverlay.classList.remove("show");
+    }
+
+    closeCart.addEventListener("click", function () {
+        closeCartSidebar();
+    });
+
+    cartOverlay.addEventListener("click", function () {
+        closeCartSidebar();
+    });
+
+</script>
+
 
 <script>
     let lastScrollTop = 0;

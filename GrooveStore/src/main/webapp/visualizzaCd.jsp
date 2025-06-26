@@ -140,15 +140,36 @@
         <h2><%=cd.get(0).getNomeCd()%></h2>
         <h4>Artista: <%=cd.get(0).getNomeArtista()%> - Genere: <%=cd.get(0).getGenereCd()%></h4>
         <h1>€<%=cd.get(0).getPrezzo()%></h1>
-        <button class="btn">
-            <span>Add to Cart</span>
-            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 stroke-width="2">
-                <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4"/>
-                <line x1="3" y1="6" x2="21" y2="6"/>
-                <path d="M16 10a4 4 0 01-8 0"/>
-            </svg>
-        </button>
+        <div class="shop-wrapper">
+        <div class="quantita-wrapper">
+            <label for="quantita-input"></label>
+            <input type="number" class="quantita-input" name="quantita-input" value="1" min="1">
+        </div>
+            <%
+                if(u != null){
+                    int idCd = 0;
+                    try {
+                        idCd = qs.getCdByNome(nomeCd).getId();
+                    } catch (SQLException e) {
+                        throw new RuntimeException(e);
+                    }
+            %>
+            <form action="add-to-cart-servlet" method="post">
+                <input type="hidden" name="idCd" value="<%=idCd%>">
+                <button class="btn">
+                    <span>Add to Cart</span>
+                    <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2">
+                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <path d="M16 10a4 4 0 01-8 0"/>
+                    </svg>
+                </button>
+            </form>
+            <%
+                }
+            %>
+        </div>
     </div>
 </div>
 <%@include file="footer.jsp"%>

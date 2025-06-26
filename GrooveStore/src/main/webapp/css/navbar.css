@@ -1,4 +1,5 @@
 * {
+    font-family: 'Righteous',sans-serif;
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -108,6 +109,94 @@ nav.hidden {
     margin: 4px 0;
     border-radius: 2px;
     transition: all 0.3s ease;
+}
+
+/* Overlay scuro dietro il carrello */
+.cart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 9998;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Sidebar del carrello */
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 400px;
+    height: 100vh;
+    background-color: #f5e3c2;
+    box-shadow: -3px 0 10px rgba(0, 0, 0, 0.2);
+    z-index: 9999;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    font-family: sans-serif;
+}
+
+/* Mostra il carrello e l’overlay */
+.cart-sidebar.show {
+    transform: translateX(0);
+}
+.cart-overlay.show {
+    display: block;
+    opacity: 1;
+}
+
+/* Header con pulsante chiusura */
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+}
+
+/* Bottone di chiusura (X) */
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+/* Contenuto del carrello */
+.cart-content {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.browse-btn {
+    margin-top: 1rem;
+    background-color: #1A1A2E;
+    color: #fff;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.btn3 {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font-size: 1.5rem;
+    color: #D97730;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.btn3:hover {
+    color: #4C2C1E;
 }
 
 /* Responsive */

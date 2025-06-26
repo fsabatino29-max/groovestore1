@@ -11,7 +11,10 @@ public class Contenere1 {
     public Contenere1() {
     }
 
-    public Contenere1(int qtaCd) {
+    public Contenere1(int idCd, int idCarrello, int idUtente, int qtaCd) {
+        this.idCd = idCd;
+        this.idCarrello = idCarrello;
+        this.idUtente = idUtente;
         this.qtaCd = qtaCd;
     }
 
