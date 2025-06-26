@@ -747,4 +747,29 @@ public class QuerySelect {
         }
         return carCd;
     }
+
+    public Utente getUtenteByEmail(String email) throws SQLException {
+        String sql = "SELECT * FROM utente WHERE email = ?";
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, email);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return new Utente(
+                            rs.getString("Nome"),
+                            rs.getString("Cognome"),
+                            rs.getString("Email"),
+                            rs.getString("Pass"),
+                            rs.getString("Data_Nascita"),
+                            rs.getString("Telefono"),
+                            rs.getString("Citta"),
+                            rs.getString("Via"),
+                            rs.getString("CAP"),
+                            rs.getString("Provincia")
+                    );
+                }
+            }
+        }
+        return null;
+    }
+
 }

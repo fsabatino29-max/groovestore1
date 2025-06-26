@@ -131,4 +131,22 @@ public class QueryUpdate {
                 "' WHERE Id_Vinile = " + v.getId();
         update.update(query);
     }
+
+    public void updateUtenteProfilo(Utente u) {
+        UpdateMYSQL update = new UpdateMYSQL(conn);
+
+        String query = "UPDATE Utente SET " +
+                "Nome      = '" + u.getNome()      + "', " +
+                "Cognome   = '" + u.getCognome()   + "', " +
+                "Telefono  = '" + u.getTelefono()  + "', " +
+                "Citta     = '" + u.getCitta()     + "', " +
+                "Via       = '" + u.getVia()       + "', " +
+                "CAP       = '" + u.getCap()       + "', " +
+                "Provincia = '" + u.getProvincia() + "', " +
+                "Data_Nascita = '" + u.getData_nascita() + "'" +
+                " WHERE Id_Utente = " + u.getId();
+
+        update.update(query);
+    }
+
 }
