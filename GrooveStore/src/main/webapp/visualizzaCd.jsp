@@ -34,11 +34,41 @@
     }
 %>
 
+<%
+    if(u == null){
+        String popupMessage = (String) request.getAttribute("message");
+        System.out.println(popupMessage);
+        if (popupMessage != null) {
+            if (request.getAttribute("type").equals("wrong")){
+%>
+<div class="popup wrong" id="popup wrong">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
+        <path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM175 175c9.4-9.4 24.6-9.4 33.9 0l47 47 47-47c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-47 47 47 47c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-47-47-47 47c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l47-47-47-47c-9.4-9.4-9.4-24.6 0-33.9z"/>
+    </svg>
+    <%= popupMessage %>
+</div>
+
+<script>
+    const popup = document.getElementById("popup wrong");
+    setTimeout(() => {
+        popup.style.opacity = '0';
+        setTimeout(() => popup.remove(), 500); // Rimuove il popup dopo la dissolvenza
+    }, 3000);
+</script>
+
+<%
+            }
+        }
+    }
+%>
+
 <div class="card">
     <div class="nav">
         <a href="cd.jsp"><svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></a>
         <%
             if(u == null){
+
         %>
         <button class="btn1">
             <a href="login.jsp">
@@ -140,12 +170,27 @@
         <h2><%=cd.get(0).getNomeCd()%></h2>
         <h4>Artista: <%=cd.get(0).getNomeArtista()%> - Genere: <%=cd.get(0).getGenereCd()%></h4>
         <h1>€<%=cd.get(0).getPrezzo()%></h1>
+        <form action="add-to-cart-servlet" method="post">
         <div class="shop-wrapper">
         <div class="quantita-wrapper">
             <label for="quantita-input"></label>
-            <input type="number" class="quantita-input" name="quantita-input" value="1" min="1">
+            <input type="number" class="quantita-input" name="quantita-input" placeholder="1" min="1" max="<%=cd.get(0).getQuantita()%>">
         </div>
             <%
+                if(u == null){
+            %>
+            <input type="hidden" name="path" value="visualizzaCd.jsp?nomeCd=<%=nomeCd%>">
+            <button class="btn">
+                <span>Add to Cart</span>
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2">
+                    <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <path d="M16 10a4 4 0 01-8 0"/>
+                </svg>
+            </button>
+            <%
+                }
                 if(u != null){
                     int idCd = 0;
                     try {
@@ -154,8 +199,8 @@
                         throw new RuntimeException(e);
                     }
             %>
-            <form action="add-to-cart-servlet" method="post">
                 <input type="hidden" name="idCd" value="<%=idCd%>">
+                <input type="hidden" name="path" value="visualizzaCd.jsp?nomeCd=<%=nomeCd%>">
                 <button class="btn">
                     <span>Add to Cart</span>
                     <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -165,6 +210,7 @@
                         <path d="M16 10a4 4 0 01-8 0"/>
                     </svg>
                 </button>
+            </div>
             </form>
             <%
                 }

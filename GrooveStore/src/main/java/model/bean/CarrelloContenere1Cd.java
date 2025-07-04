@@ -3,24 +3,29 @@ package model.bean;
 import java.util.Objects;
 
 public class CarrelloContenere1Cd {
-    public int idCarrello;
-    public int idUtente;
-    public int idCd;
+    private int idCarrello;
+    private int idUtente;
+    private int idCd;
+    private String nomeArtista;
     private String nomeCd;
     private String genereCd;
     private double prezzo;
-    private int quantita;
+    private int qtaCd;
     private String immagine1;
     private String immagine2;
 
     public CarrelloContenere1Cd() {
     }
 
-    public CarrelloContenere1Cd(String nomeCd, String genereCd, double prezzo, int quantita, String immagine1, String immagine2) {
+    public CarrelloContenere1Cd(int idCarrello, int idUtente, int idCd, String nomeArtista, String nomeCd, String genereCd, double prezzo, int qtaCd, String immagine1, String immagine2) {
+        this.idCarrello = idCarrello;
+        this.idUtente = idUtente;
+        this.idCd = idCd;
+        this.nomeArtista = nomeArtista;
         this.nomeCd = nomeCd;
         this.genereCd = genereCd;
         this.prezzo = prezzo;
-        this.quantita = quantita;
+        this.qtaCd = qtaCd;
         this.immagine1 = immagine1;
         this.immagine2 = immagine2;
     }
@@ -73,12 +78,12 @@ public class CarrelloContenere1Cd {
         this.prezzo = prezzo;
     }
 
-    public int getQuantita() {
-        return quantita;
+    public int getQtaCd() {
+        return qtaCd;
     }
 
-    public void setQuantita(int quantita) {
-        this.quantita = quantita;
+    public void setQtaCd(int qtaCd) {
+        this.qtaCd = qtaCd;
     }
 
     public String getImmagine1() {
@@ -97,10 +102,18 @@ public class CarrelloContenere1Cd {
         this.immagine2 = immagine2;
     }
 
+    public String getNomeArtista() {
+        return nomeArtista;
+    }
+
+    public void setNomeArtista(String nomeArtista) {
+        this.nomeArtista = nomeArtista;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof CarrelloContenere1Cd that)) return false;
-        return idCarrello == that.idCarrello && idUtente == that.idUtente && idCd == that.idCd && Double.compare(prezzo, that.prezzo) == 0 && quantita == that.quantita && Objects.equals(nomeCd, that.nomeCd) && Objects.equals(genereCd, that.genereCd) && Objects.equals(immagine1, that.immagine1) && Objects.equals(immagine2, that.immagine2);
+        return idCarrello == that.idCarrello && idUtente == that.idUtente && idCd == that.idCd && Double.compare(prezzo, that.prezzo) == 0 && qtaCd == that.qtaCd && Objects.equals(nomeArtista, that.nomeArtista) && Objects.equals(nomeCd, that.nomeCd) && Objects.equals(genereCd, that.genereCd) && Objects.equals(immagine1, that.immagine1) && Objects.equals(immagine2, that.immagine2);
     }
 
     @Override
@@ -109,13 +122,29 @@ public class CarrelloContenere1Cd {
                 "idCarrello=" + idCarrello +
                 ", idUtente=" + idUtente +
                 ", idCd=" + idCd +
+                ", nomeArtista='" + nomeArtista + '\'' +
                 ", nomeCd='" + nomeCd + '\'' +
                 ", genereCd='" + genereCd + '\'' +
                 ", prezzo=" + prezzo +
-                ", quantita=" + quantita +
+                ", qtaCd=" + qtaCd +
                 ", immagine1='" + immagine1 + '\'' +
                 ", immagine2='" + immagine2 + '\'' +
                 '}';
+    }
+
+    public String toJSON() {
+        return "{" +
+                "\"idCarrello\":" + idCarrello + "," +
+                "\"idUtente\":" + idUtente + "," +
+                "\"idCd\":" + idCd + "," +
+                "\"nomeArtista\":\"" + nomeArtista + "\"," +
+                "\"nomeCd\":\"" + nomeCd + "\"," +
+                "\"genereCd\":\"" + genereCd + "\"," +
+                "\"prezzo\":" + prezzo + "," +
+                "\"qtaCd\":" + qtaCd + "," +
+                "\"immagine1\":\"" + immagine1 + "\"," +
+                "\"immagine2\":\"" + immagine2 + "\"" +
+                "}";
     }
 }
 

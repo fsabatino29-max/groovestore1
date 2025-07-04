@@ -451,6 +451,24 @@ public class QuerySelect {
         return c;
     }
 
+    public Vinile getVinileByCard(CardVinile cv) throws SQLException {
+        String query = "SELECT * FROM vinile WHERE Nome = '" + cv.getNomeVinile() + "'";
+        ResultSet rs = select.select(query);
+        Vinile v = new Vinile();
+
+        if (rs.next()) {
+            v.setId(rs.getInt(1));
+            v.setGenere(rs.getString(2));
+            v.setNome(rs.getString(3));
+            v.setPrezzo(rs.getDouble(4));
+            v.setQuantita(rs.getInt(5));
+            v.setImmagine1(rs.getString(6));
+
+        }
+
+        return v;
+    }
+
     public ArrayList<CardCd> getCardArtistaByName(String titolo) throws SQLException {
         String query = "SELECT a.Nome_Artista,c.Nome,c.Genere,c.Prezzo,c.Quantita,c.Immagine1,c.Immagine2 " +
                 "FROM artisti as a INNER JOIN produrre1 as p on a.Id_Artista = p.Id_Artista " +
@@ -727,23 +745,30 @@ public class QuerySelect {
     }
 
     public ArrayList<CarrelloContenere1Cd> visuallizzaContenutoCarrelloCd(int idUtente) throws SQLException {
-        String query = "SELECT c.Nome, c.Genere, c.Prezzo, c.Quantita, c.Immagine1, c.Immagine2, c2.Qta_cd " +
+        String query = "SELECT a.Nome_Artista, c.Nome, c.Genere, c.Prezzo, c.Immagine1, c.Immagine2, c2.Qta_cd, c2.Id_Carrello, c2.Id_cd, c2.Id_Utente " +
                 "FROM carrello AS car " +
                 "INNER JOIN groovestore.contenere1 AS c2 ON car.Id_Carrello = c2.Id_Carrello AND car.Id_Utente = c2.Id_Utente " +
-                "INNER JOIN groovestore.cd AS c ON c2.Id_cd = c.Id_cd\n" +
+                "INNER JOIN groovestore.cd AS c ON c2.Id_cd = c.Id_cd " +
+                "INNER JOIN groovestore.produrre1 p on c.Id_cd = p.Id_cd " +
+                "INNER JOIN groovestore.artisti a on p.Id_Artista = a.Id_Artista " +
                 "WHERE car.Id_Utente= " + idUtente;
         ResultSet rs = select.select(query);
         ArrayList<CarrelloContenere1Cd> carCd = new ArrayList<>();
 
         while (rs.next()){
             CarrelloContenere1Cd c = new CarrelloContenere1Cd();
-            c.setNomeCd(rs.getString(1));
-            c.setGenereCd(rs.getString(2));
-            c.setPrezzo(rs.getDouble(3));
-            c.setQuantita(rs.getInt(4));
+            c.setNomeArtista(rs.getString(1));
+            c.setNomeCd(rs.getString(2));
+            c.setGenereCd(rs.getString(3));
+            c.setPrezzo(rs.getDouble(4));
             c.setImmagine1(rs.getString(5));
             c.setImmagine2(rs.getString(6));
+            c.setQtaCd(rs.getInt(7));
+            c.setIdCarrello(rs.getInt(8));
+            c.setIdCd(rs.getInt(9));
+            c.setIdUtente(rs.getInt(10));
             carCd.add(c);
+
         }
         return carCd;
     }

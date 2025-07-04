@@ -73,6 +73,7 @@ document.addEventListener("DOMContentLoaded", function () {
                           </div>
                           <form action="add-to-cart-servlet" method="post">
                                 <input type="hidden" name="idCd" value="`+ cd.idCd +`">
+                                <input type="hidden" name="path" value="cd.jsp">
                                 <button class="btn">
                                     <span>Add to Cart</span>
                                     <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"

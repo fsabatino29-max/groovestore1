@@ -30,7 +30,10 @@ public class VisualizzaCarrelloServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        System.out.println("sono qui");
+        resp.setContentType("application/json");
+        resp.setCharacterEncoding("UTF-8");
+
+        //System.out.println("sono qui");
         HttpSession session = req.getSession();
 
         Connessione conn = new Connessione();
@@ -53,11 +56,18 @@ public class VisualizzaCarrelloServlet extends HttpServlet {
             throw new RuntimeException(e);
         }
 
-        resp.setContentType("text/html");
-        PrintWriter out = resp.getWriter();
-
-        for (CarrelloContenere1Cd item : cc1cd) {
-            out.println("<p>" + item.getNomeCd()+ " - " + item.getQuantita() + "</p>");
+        if(cc1cd.isEmpty()){
+            resp.getWriter().write("[]");
+        }else{
+            resp.getWriter().append("[");
+            for (int i = 0; i < cc1cd.size(); i++) {
+                resp.getWriter().append(cc1cd.get(i).toJSON());
+                //System.out.println(cc1cd.get(i).toString());
+                if (i != cc1cd.size() - 1) {
+                    resp.getWriter().append(",");
+                }
+            }
+            resp.getWriter().append("]");
         }
     }
 }

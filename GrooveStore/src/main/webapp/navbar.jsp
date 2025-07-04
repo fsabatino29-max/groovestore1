@@ -69,6 +69,10 @@
     <div class="cart-content">
         <p>Il tuo carrello è attualmente vuoto.</p>
     </div>
+    <div class="tot"><%-- vedere js per l'impelentazione del div --%></div>
+    <div class="checkout-container">
+        <button class="checkout-btn">Checkout</button>
+    </div>
 </div>
 
 <script>
@@ -83,11 +87,64 @@
         fetch('visualizza-carrello-servlet', {
             method: 'POST'
         })
-            .then(response => response.text())
+            .then(response => response.json())
             .then(data => {
-                document.querySelector(".cart-content").innerHTML = data;
+                const container = document.querySelector(".cart-content");
+                container.innerHTML = ""; // pulisce il contenuto precedente
+
+                if (data.length === 0) {
+                    container.innerHTML = "<p>Il carrello è vuoto.</p>";
+                    return;
+                }
+
+                let total = 0;
+                let qtasel = 0;
+
+                console.log(data);
+                data.forEach(cd => {
+                    total += parseFloat(cd.prezzo) * parseInt(cd.qtaCd);
+                    qtasel += parseInt(cd.qtaCd);
+                    console.log(total);
+                    console.log(qtasel);
+
+                    const item = document.createElement("div");
+                    item.classList.add("cart-item");
+                    const removeElement = ` <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg>`
+
+                    item.innerHTML = `
+                    <div class="cart-item-custom">
+                        <div class="cart-img">
+                            <img src=" ` +cd.immagine1+`" alt="`+cd.nomeCd+`">
+                        </div>
+                        <div class="cart-details">
+                            <h4>`+cd.nomeCd+`</h4>
+                              <p class="artist">`+cd.nomeArtista+`</p>
+                              <div class="quantity-selector">
+                                   <span class="qty-value">`+"Quantita selezionata: " +cd.qtaCd+`</span>
+                        </div>
+                    </div>
+                   <form action="delete-item-carrello" method="post">
+                        <div class="cart-actions">
+                          <input type="hidden" name="idCd" value="`+cd.idCd+`">
+                          <button class="remove-item">`+removeElement+`</button>
+                          <p class="price">`+"€"+cd.prezzo+`</p>
+                        </div>
+                    </form>
+                  </div>`;
+                                    container.appendChild(item);
+                });
+                const totalDiv = document.querySelector(".tot");
+                totalDiv.classList.add("cart-total");
+                totalDiv.innerHTML = `
+                    <h4>`+ "Sommario" + `</h4>
+                    <p>`+"Quantita selezionata :"+ qtasel +`</p>
+                    <p>` + "Totale : €" + total.toFixed(2) +`</p>
+                    `;a
+                container.appendChild(totalDiv);
+
             })
-            .catch(error => {
+
+                .catch(error => {
                 console.error('Errore nel caricamento del carrello:', error);
             });
     }

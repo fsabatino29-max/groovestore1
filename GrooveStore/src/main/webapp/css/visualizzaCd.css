@@ -249,5 +249,26 @@ button {
     justify-content: space-between;
     align-items: baseline;
     margin-top: 10px;
+}
 
+.popup.wrong {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #aa2820; /* rosso errore */
+    color: white;
+    padding: 16px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: fadeOut 4s forwards ease-in-out;
+}
+
+.popup.wrong svg {
+    width: 20px;
+    height: 20px;
+    fill: #ef4949;
 }

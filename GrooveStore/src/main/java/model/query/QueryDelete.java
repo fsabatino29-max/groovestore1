@@ -5,6 +5,7 @@ import model.sql.DeleteMYSQL;
 
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.ArrayList;
 
 public class QueryDelete {
     private Connection conn;
@@ -78,6 +79,28 @@ public class QueryDelete {
 
         return v;
     }
+
+    public Contenere1 deleteContenere1(int idUtente, int idCd) throws SQLException {
+        QuerySelect qs = new QuerySelect(conn);
+        ArrayList<Contenere1> c1s = qs.getAllContenere1();
+        Contenere1 rc1 = new Contenere1();
+
+        for(Contenere1 c1 : c1s){
+            if((c1.getIdCd()== idCd) && (c1.getIdUtente() == idUtente)){
+                rc1.setIdCarrello(c1.getIdCarrello());
+                rc1.setIdUtente(c1.getIdUtente());
+                rc1.setIdCd(c1.getIdCd());
+                rc1.setQtaCd(c1.getQtaCd());
+            }
+        }
+
+        String query = "DELETE FROM contenere1 WHERE Id_Utente=" + idUtente + " and Id_cd = " + idCd;
+        DeleteMYSQL delete = new DeleteMYSQL(conn);
+        delete.delete(query);
+
+        return rc1;
+    }
+
 
     public Selezionare1 deleteSelezionare1(int idUtente, int idCd){
         QuerySelect qs = new QuerySelect(conn);

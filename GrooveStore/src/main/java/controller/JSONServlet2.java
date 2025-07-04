@@ -67,7 +67,7 @@ public class JSONServlet2 extends HttpServlet {
         }
 
         for(CardPreferiti cp : cdfFiltrati){
-            System.out.println(cp);
+            //System.out.println(cp);
             for(Selezionare1 sel1 : s1){
                 if((cp.getIdUtente() == sel1.getIdUtente()) && (cp.getIdCd() == sel1.getIdCd()) && sel1.isPreferito()){
                     cp.setPreferito(true);

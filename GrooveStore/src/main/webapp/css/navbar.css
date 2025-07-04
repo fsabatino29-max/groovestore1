@@ -166,6 +166,7 @@ nav.hidden {
     border: none;
     font-size: 2rem;
     cursor: pointer;
+    width: auto;
 }
 
 /* Contenuto del carrello */
@@ -193,49 +194,113 @@ nav.hidden {
     color: #D97730;
     cursor: pointer;
     transition: color 0.3s;
+    width: auto;
 }
 
 .btn3:hover {
     color: #4C2C1E;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-    .nav-container {
-        grid-template-columns: 1fr;
-        row-gap: 1rem;
-    }
-
-    .menu {
-        flex-direction: column;
-        background-color: #1E1E1E;
-        width: 100%;
-        position: absolute;
-        top: 70px;
-        left: 0;
-        max-height: 0;
-        overflow: hidden;
-    }
-
-    .menu.show {
-        max-height: 300px;
-    }
-
-    .menu a {
-        padding: 1rem;
-        border-top: 1px solid rgba(245, 227, 194, 0.1);
-    }
-
-    .menu a:hover {
-        color: #B44630;
-    }
-
-    .nav-right {
-        justify-content: flex-end;
-        width: 100%;
-    }
-
-    .menu-toggle {
-        display: flex;
-    }
+.cart-item-custom {
+    display: flex;
+    gap: 20px;
+    padding: 15px 0;
+    border-bottom: 1px solid #ccc;
+    align-items: stretch;
 }
+
+.cart-img img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.cart-details {
+    text-align: left;
+}
+
+.cart-details h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.cart-details .artist {
+    font-size: 14px;
+    color: #333;
+}
+
+.cart-details .in-stock {
+    color: green;
+    font-size: 12px;
+    margin: 5px 0;
+    font-weight: bold;
+}
+
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    border: 2px solid black;
+    border-radius: 999px;
+    width: fit-content;
+    padding: 2px 10px;
+    margin-top: 5px;
+}
+
+.qty-btn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    width: 10px;
+    cursor: pointer;
+}
+
+.qty-value {
+    font-size: 14px;
+    margin: 0 10px;
+}
+
+.cart-actions {
+    text-align: right;
+    margin-left: auto;
+}
+
+.remove-item {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #964B00; /* marroncino come in foto */
+    cursor: pointer;
+    width: 10px;
+}
+
+.price {
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.checkout-container {
+    margin-top: auto;
+    padding-top: 1.5rem;
+    text-align: center;
+}
+
+.checkout-btn {
+    background-color: #D97730;
+    color: #fff;
+    border: none;
+    padding: 0.8rem 2rem;
+    font-size: 1.1rem;
+    font-family: 'Righteous', sans-serif;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: auto;
+}
+
+.checkout-btn:hover {
+    background-color: #4C2C1E;
+}
+

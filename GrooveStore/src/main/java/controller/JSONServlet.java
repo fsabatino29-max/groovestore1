@@ -34,7 +34,7 @@ public class JSONServlet extends HttpServlet{
 
         String nome = request.getParameter("Nome");
         if (nome == null) nome = "";
-        System.out.println(nome);
+        //System.out.println(nome);
 
         ArrayList<CardCd> cds = new ArrayList<>();
         ArrayList<CardCd>cdsfiltrati = new ArrayList<>();
@@ -43,7 +43,7 @@ public class JSONServlet extends HttpServlet{
             cds = qs.getCardArtistaByName(nome);
             for (CardCd cd : cds) {
                 if (cd.getNomeCd().toUpperCase(Locale.ROOT).contains(nome.toUpperCase(Locale.ROOT))) {
-                    System.out.println(cd);
+                    //System.out.println(cd);
                     cdsfiltrati.add(cd);
                 }
             }
@@ -56,7 +56,7 @@ public class JSONServlet extends HttpServlet{
         if(cdsfiltrati.isEmpty()){
             response.getWriter().write("[]");
         }else{
-            System.out.println(cdsfiltrati.get(0).toString());
+            //System.out.println(cdsfiltrati.get(0).toString());
             // Costruzione della risposta JSON manualmente
             response.getWriter().append("[");
             for (int i = 0; i < cdsfiltrati.size(); i++) {
