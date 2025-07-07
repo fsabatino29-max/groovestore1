@@ -102,7 +102,7 @@ public class AddToCartServlet extends HttpServlet {
 
             for (Contenere1 con1 : all) {
                 if ((con1.getIdUtente() == c1.getIdUtente()) && (con1.getIdCd() == c1.getIdCd()) && (con1.getIdCarrello() == c1.getIdCarrello())) {
-                    qu.updateContenere1(c1,(con1.getQtaCd()+c1.getQtaCd()));
+                    qu.updateContenere1(c1,(c1.getQtaCd()));
                     flag = false;
                     break;
                 }

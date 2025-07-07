@@ -6,7 +6,6 @@
   To change this template use File | Settings | File Templates.
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ include file="navbar.jsp" %>
 <%@ page import="java.sql.*, java.util.*, model.bean.Artisti, model.sql.Connessione, model.query.QuerySelect" %>
 
 <html>
@@ -15,11 +14,10 @@
     <link rel="stylesheet" href="./css/card.css">
     <link rel="stylesheet" href="./css/artisti.css">
     <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
-
+<%@ include file="navbar.jsp" %>
 <main class="content">
     <section class="hero">
         <h1>Scopri gli Artisti</h1>

@@ -37,7 +37,6 @@
             <button type="button" class="btn3" onclick="openCart()">
                 <i class="fas fa-shopping-cart"></i>
             </button>
-            </form>
             <%
                 if(session.getAttribute("utente") != null){
                     %>
@@ -62,14 +61,14 @@
 
 <!-- Pannello laterale del carrello -->
 <div id="cartSidebar" class="cart-sidebar">
-    <div class="cart-header">
+    <div class="cart-header" style="color: black">
         <h3>Il tuo Carrello</h3>
         <button id="closeCart" class="close-btn">&times;</button>
     </div>
     <div class="cart-content">
         <p>Il tuo carrello è attualmente vuoto.</p>
     </div>
-    <div class="tot"><%-- vedere js per l'impelentazione del div --%></div>
+    <div class="tot" style="color: #000000"><%-- vedere js per l'impelentazione del div --%></div>
     <div class="checkout-container">
         <button class="checkout-btn">Checkout</button>
     </div>
@@ -117,7 +116,7 @@
                             <img src=" ` +cd.immagine1+`" alt="`+cd.nomeCd+`">
                         </div>
                         <div class="cart-details">
-                            <h4>`+cd.nomeCd+`</h4>
+                            <h2>`+cd.nomeCd+`</h2>
                               <p class="artist">`+cd.nomeArtista+`</p>
                               <div class="quantity-selector">
                                    <span class="qty-value">`+"Quantita selezionata: " +cd.qtaCd+`</span>
@@ -136,7 +135,7 @@
                 const totalDiv = document.querySelector(".tot");
                 totalDiv.classList.add("cart-total");
                 totalDiv.innerHTML = `
-                    <h4>`+ "Sommario" + `</h4>
+                    <h2>`+ "Sommario" + `</h2>
                     <p>`+"Quantita selezionata :"+ qtasel +`</p>
                     <p>` + "Totale : €" + total.toFixed(2) +`</p>
                     `;a

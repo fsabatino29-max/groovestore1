@@ -608,12 +608,10 @@ public class QuerySelect {
     }
 
     public ArrayList<Vinile> getCardViniliByArtistaId(int idArtista) throws SQLException {
-        String sql = "SELECT v.* FROM vinile v JOIN produrre2 p ON v.Id_Vinile = p.Id_Vinile WHERE p.Id_Artista = ?";
-        ArrayList<Vinile> vinili = new ArrayList<>();
+        String sql = "SELECT v.Id_Vinile, v.Nome, v.Genere, v.Prezzo, v.Quantita,v.Immagine1 FROM vinile v JOIN produrre2 p ON v.Id_Vinile = p.Id_Vinile WHERE p.Id_Artista =" + idArtista;
 
-        PreparedStatement ps = conn.prepareStatement(sql);
-        ps.setInt(1, idArtista);
-        ResultSet rs = ps.executeQuery();
+        ResultSet rs = select.select(sql);
+        ArrayList<Vinile> vinili = new ArrayList<>();
 
         while (rs.next()) {
             Vinile v = new Vinile();
@@ -722,12 +720,9 @@ public class QuerySelect {
     }
 
     public ArrayList<Cd> getCardCdByArtistaId(int idArtista) throws SQLException {
-        String sql = "SELECT c.* FROM cd c JOIN produrre1 p ON c.Id_Cd = p.Id_Cd WHERE p.Id_Artista = ?";
+        String sql = "SELECT c.id_cd, c.Nome, c.Genere, c.Prezzo, c.Quantita, c.Immagine1, c.Immagine2 FROM cd c JOIN produrre1 p ON c.Id_Cd = p.Id_Cd WHERE p.Id_Artista =" + idArtista;
+        ResultSet rs = select.select(sql);
         ArrayList<Cd> cds = new ArrayList<>();
-
-        PreparedStatement ps = conn.prepareStatement(sql);
-        ps.setInt(1, idArtista);
-        ResultSet rs = ps.executeQuery();
 
         while (rs.next()) {
             Cd v = new Cd();
@@ -737,7 +732,7 @@ public class QuerySelect {
             v.setPrezzo(rs.getDouble("Prezzo"));
             v.setQuantita(rs.getInt("Quantita"));
             v.setImmagine1(rs.getString("Immagine1"));
-            v.setImmagine1(rs.getString("Immagine2"));
+            v.setImmagine2(rs.getString("Immagine2"));
             cds.add(v);
         }
 

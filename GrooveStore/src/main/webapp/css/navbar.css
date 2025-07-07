@@ -139,6 +139,7 @@ nav.hidden {
     transition: transform 0.3s ease-in-out;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
     padding: 1.5rem;
     font-family: sans-serif;
 }
@@ -161,7 +162,8 @@ nav.hidden {
 }
 
 /* Bottone di chiusura (X) */
-.close-btn {
+
+#closeCart{
     background: none;
     border: none;
     font-size: 2rem;
@@ -171,8 +173,20 @@ nav.hidden {
 
 /* Contenuto del carrello */
 .cart-content {
-    margin-top: 2rem;
+    flex: 1 1 auto;
+    overflow-y: auto;
+    margin-top: 1rem;
+    padding-right: 10px;
     text-align: center;
+}
+
+.cart-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.cart-content::-webkit-scrollbar-thumb {
+    background-color: #D97730;
+    border-radius: 4px;
 }
 
 .browse-btn {
@@ -220,10 +234,11 @@ nav.hidden {
     text-align: left;
 }
 
-.cart-details h4 {
+.cart-details h2 {
     margin: 0;
     font-size: 16px;
     font-weight: bold;
+    color: black;
 }
 
 .cart-details .artist {
@@ -258,7 +273,8 @@ nav.hidden {
 
 .qty-value {
     font-size: 14px;
-    margin: 0 10px;
+    margin: 0 0px;
+    color: black;
 }
 
 .cart-actions {
@@ -279,6 +295,7 @@ nav.hidden {
     font-size: 16px;
     font-weight: bold;
     margin-top: 5px;
+    color: black;
 }
 
 .checkout-container {

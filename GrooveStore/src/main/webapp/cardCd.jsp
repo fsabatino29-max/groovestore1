@@ -111,7 +111,7 @@
     </div>
     <div class="tilt">
         <div class="img">
-            <a href="visualizzaCd.jsp?nomeCd=<%=cardCd.getNomeCd()%>">
+            <a href="visualizzaCd.jsp?nomeCd=<%=cardCd.getNomeCd()%>&path-prev=cd.jsp">
                 <img src="<%=cardCd.getImmagine1() %>" alt="Cd">
             </a>
         </div>
