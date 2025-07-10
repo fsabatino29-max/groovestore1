@@ -59,6 +59,15 @@ public class DeleteItemCarrello extends HttpServlet {
             }
         }
 
+        String idAccessorio = req.getParameter("idAccessorio");
+        if(idAccessorio != null){
+            try {
+                qd.deleteContenere3(idUtente,Integer.parseInt(idAccessorio));
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        }
+
         RequestDispatcher dispatcher = req.getRequestDispatcher(req.getParameter("path"));
         dispatcher.forward(req, resp);
 

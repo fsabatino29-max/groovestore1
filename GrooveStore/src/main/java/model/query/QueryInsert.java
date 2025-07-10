@@ -86,6 +86,13 @@ public class QueryInsert {
         insert.insert(query);
     }
 
+    public void insertSelezionare3(Selezionare3 s3) {
+        InsertMYSQL insert = new InsertMYSQL(conn);
+        String query = "INSERT INTO Selezionare3(Id_Utente, Id_accessorio, Preferito) VALUES " +
+                "(" + s3.getIdUtente() + ", " + s3.getIdAccessorio() + ", " + (s3.isPreferito() ? 1 : 0) + ")";
+        insert.insert(query);
+    }
+
     public void insertUtente(Utente u) {
         InsertMYSQL insert = new InsertMYSQL(conn);
         String query = "INSERT INTO Utente(Nome, Cognome, Email, Pass, Data_Nascita, Telefono, Citta, Via, CAP, Provincia) VALUES " +

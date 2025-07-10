@@ -114,6 +114,7 @@
         <form action="delete-preferiti-servlet-cd" method="post">
             <input type="hidden" name="idCd" value="<%= idCd %>">
             <input type="hidden" name="path" value="visualizzaCd.jsp">
+            <input type="hidden" name="path-prev" value="<%=pathPrev%>">
             <input type="hidden" name="nomeCd" value="<%=nomeCd%>">
             <button class="btn1">
                 <svg class="heart2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -130,6 +131,7 @@
         <form action="preferiti-servlet-cd" method="post">
             <input type="hidden" name="idCd" value="<%= idCd %>">
             <input type="hidden" name="path" value="visualizzaCd.jsp">
+            <input type="hidden" name="path-prev" value="<%=pathPrev%>">
             <input type="hidden" name="nomeCd" value="<%=nomeCd%>">
             <button class="btn1">
                 <svg class="heart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">

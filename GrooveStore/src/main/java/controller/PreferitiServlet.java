@@ -32,7 +32,7 @@ public class PreferitiServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String path = req.getParameter("path");
-        String nomeCd = req.getParameter("nomeVinile");
+        String nomeVinile = req.getParameter("nomeVinile");
 
         //Istanzio la connessione e riprendo tutti gli utenti
         Connessione c = new Connessione();
@@ -64,6 +64,9 @@ public class PreferitiServlet extends HttpServlet {
             dispatcher.forward((ServletRequest) req, (ServletResponse) resp);
         }else if(path.equals("null")){
             RequestDispatcher dispatcher = req.getRequestDispatcher("./vinile.jsp");
+            dispatcher.forward((ServletRequest) req, (ServletResponse) resp);
+        }else if(path.equals("visualizzaVinile.jsp")){
+            RequestDispatcher dispatcher = req.getRequestDispatcher("./"+path +"?nomeVinile"+nomeVinile);
             dispatcher.forward((ServletRequest) req, (ServletResponse) resp);
         }
     }

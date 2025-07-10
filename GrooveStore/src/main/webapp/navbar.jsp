@@ -29,7 +29,7 @@
         <a href="artisti.jsp">Artisti</a>
         <a href="cd.jsp">CD</a>
         <a href="vinile.jsp">Vinili</a>
-        <a href="#">Accessori</a>
+        <a href="accessorio.jsp">Accessori</a>
     </div>
 
     <!-- Colonna a destra per profilo e carrello -->
@@ -74,6 +74,10 @@
             String nomeVinile2 = request.getParameter("nomeVinile");
             String pathPrev2 = request.getParameter("path-prev");
             currentPage += "?nomeVinile=" + nomeVinile2 + "&path-prev=" + pathPrev2;
+        }else if(currentPage.equals("/visualizzaAccessorio.jsp")){
+            String nomeAccessorio2 = request.getParameter("nomeAccessorio");
+            String pathPrev2 = request.getParameter("path-prev");
+            currentPage += "?nomeAccessorio=" + nomeAccessorio2 + "&path-prev=" + pathPrev2;
         }
 %>
 
@@ -122,13 +126,13 @@
 
                 data.forEach(cd => {
                     const isVinile = cd.hasOwnProperty("idVinile");
+                    const isAccessorio = cd.hasOwnProperty("idAccessorio");
+                    const isCd = cd.hasOwnProperty("idCd");
 
-                    const type = isVinile ? "idVinile" : "idCd";
-                    console.log(type);
-                    const nome = isVinile ? cd.nomeVinile : cd.nomeCd;
-                    const id = isVinile ? cd.idVinile : cd.idCd;
-                    console.log(id);
-                    const genere = isVinile ? cd.genereVinile : cd.genereCd;
+                    const nome = isVinile ? cd.nomeVinile : isAccessorio ? cd.nomeAccessorio : cd.nomeCd;
+                    const id = isVinile ? cd.idVinile : isAccessorio ? cd.idAccessorio : cd.idCd;
+                    const nomeAccArt = isVinile ? cd.nomeArtista : isAccessorio ? "Accessorio" : cd.nomeArtista;
+                    const type = isVinile ? "idVinile" : isAccessorio ? "idAccessorio" : "idCd";
 
                     total += parseFloat(cd.prezzo) * parseInt(cd.qtaCd);
                     qtasel += parseInt(cd.qtaCd);
@@ -147,7 +151,7 @@
                         </div>
                         <div class="cart-details">
                             <h2>`+nome+`</h2>
-                              <p class="artist">`+cd.nomeArtista+`</p>
+                              <p class="artist">`+nomeAccArt+`</p>
                               <div class="quantity-selector">
                                    <span class="qty-value">`+"Quantita selezionata: " +cd.qtaCd+`</span>
                         </div>

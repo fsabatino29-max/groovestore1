@@ -87,4 +87,15 @@ public class Accessorio {
                 ", immagine1='" + immagine1 + '\'' +
                 '}';
     }
+
+    public String toJSON() {
+        return "{" +
+                "\"idAccessorio\":" + id + "," +
+                "\"nome\":\"" + nome + "\"," +
+                "\"prezzo\":" + prezzo + "," +
+                "\"quantita\":" + quantita + "," +
+                "\"descrizione\":\"" + descrizione + "\"," +
+                "\"immagine1\":\"" + immagine1 + "\"" +
+                "}";
+    }
 }

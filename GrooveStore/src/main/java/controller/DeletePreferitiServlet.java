@@ -63,6 +63,9 @@ public class DeletePreferitiServlet extends HttpServlet {
         }else if(path.equals("null")){
             RequestDispatcher dispatcher = req.getRequestDispatcher("./vinile.jsp");
             dispatcher.forward((ServletRequest) req, (ServletResponse) resp);
+        }else if(path.equals("visualizzaVinile.jsp")){
+            RequestDispatcher dispatcher = req.getRequestDispatcher("./"+path +"?nomeVinile"+nomeVinile);
+            dispatcher.forward((ServletRequest) req, (ServletResponse) resp);
         }
     }
 }

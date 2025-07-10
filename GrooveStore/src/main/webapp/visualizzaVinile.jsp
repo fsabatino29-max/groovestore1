@@ -116,6 +116,7 @@
         <form action="delete-preferiti-servlet" method="post">
             <input type="hidden" name="idVinile" value="<%= idVinile %>">
             <input type="hidden" name="path" value="visualizzaVinile.jsp">
+            <input type="hidden" name="path-prev" value="<%=pathPrev%>">
             <input type="hidden" name="nomeVinile" value="<%=nomeVinile%>">
             <button class="btn1">
                 <svg class="heart2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -132,6 +133,7 @@
         <form action="preferiti-servlet" method="post">
             <input type="hidden" name="idVinile" value="<%= idVinile %>">
             <input type="hidden" name="path" value="visualizzaVinile.jsp">
+            <input type="hidden" name="path-prev" value="<%=pathPrev%>">
             <input type="hidden" name="nomeVinile" value="<%=nomeVinile%>">
             <button class="btn1">
                 <svg class="heart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -148,13 +150,13 @@
 
     </div>
     <div class="photo">
-        <div class="slideshow-container">
-            <!-- Full-width images with number and caption text -->
-            <div class="mySlides fade">
-                <img src="<%=vin.get(0).getImmagine1()%>" alt="<%=vin.get(0).getImmagine1()%>" style="width:100%">
-            </div>
+    <div class="slideshow-container">
+        <!-- Full-width images with number and caption text -->
+        <div class="mySlides fade">
+            <img src="<%=vin.get(0).getImmagine1()%>" alt="<%=vin.get(0).getImmagine1()%>" style="width:100%">
         </div>
     </div>
+</div>
     <div class="description">
         <h2><%=vin.get(0).getNomeVinile()%></h2>
         <h4>Artista: <%=vin.get(0).getNomeArtista()%> - Genere: <%=vin.get(0).getGenereVinile()%></h4>
