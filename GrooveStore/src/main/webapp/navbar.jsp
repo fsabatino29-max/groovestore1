@@ -28,7 +28,7 @@
     <div class="menu">
         <a href="artisti.jsp">Artisti</a>
         <a href="cd.jsp">CD</a>
-        <a href="#">Vinili</a>
+        <a href="vinile.jsp">Vinili</a>
         <a href="#">Accessori</a>
     </div>
 
@@ -55,6 +55,27 @@
         </div>
     </div>
 </nav>
+
+<%
+    String contextPath = request.getContextPath();
+    String currentPage = request.getRequestURI().substring(request.getContextPath().length());
+        if(currentPage.equals("/visualizzaArtisti.jsp")){
+            String idArt = request.getParameter("id_artista");
+            if (idArt != null) {
+                int id = Integer.parseInt(idArt);
+                currentPage += "?id_artista=" + id;
+            }
+        }else if(currentPage.equals("/visualizzaCd.jsp")){
+            String nomeCd2 = request.getParameter("nomeCd");
+            String pathPrev2 = request.getParameter("path-prev");
+            currentPage += "?nomeCd="+nomeCd2+"&path-prev="+pathPrev2;
+
+        }else if(currentPage.equals("/visualizzaVinile.jsp")){
+            String nomeVinile2 = request.getParameter("nomeVinile");
+            String pathPrev2 = request.getParameter("path-prev");
+            currentPage += "?nomeVinile=" + nomeVinile2 + "&path-prev=" + pathPrev2;
+        }
+%>
 
 <!-- Overlay che oscura lo sfondo -->
 <div id="cartOverlay" class="cart-overlay"></div>
@@ -99,12 +120,21 @@
                 let total = 0;
                 let qtasel = 0;
 
-                console.log(data);
                 data.forEach(cd => {
+                    const isVinile = cd.hasOwnProperty("idVinile");
+
+                    const type = isVinile ? "idVinile" : "idCd";
+                    console.log(type);
+                    const nome = isVinile ? cd.nomeVinile : cd.nomeCd;
+                    const id = isVinile ? cd.idVinile : cd.idCd;
+                    console.log(id);
+                    const genere = isVinile ? cd.genereVinile : cd.genereCd;
+
                     total += parseFloat(cd.prezzo) * parseInt(cd.qtaCd);
                     qtasel += parseInt(cd.qtaCd);
-                    console.log(total);
-                    console.log(qtasel);
+
+                    const contextPath = "<%= contextPath %>";
+                    const currentPage = "<%= currentPage %>";
 
                     const item = document.createElement("div");
                     item.classList.add("cart-item");
@@ -113,18 +143,19 @@
                     item.innerHTML = `
                     <div class="cart-item-custom">
                         <div class="cart-img">
-                            <img src=" ` +cd.immagine1+`" alt="`+cd.nomeCd+`">
+                            <img src=" ` +cd.immagine1+`" alt="`+nome+`">
                         </div>
                         <div class="cart-details">
-                            <h2>`+cd.nomeCd+`</h2>
+                            <h2>`+nome+`</h2>
                               <p class="artist">`+cd.nomeArtista+`</p>
                               <div class="quantity-selector">
                                    <span class="qty-value">`+"Quantita selezionata: " +cd.qtaCd+`</span>
                         </div>
                     </div>
                    <form action="delete-item-carrello" method="post">
+                    <input type="hidden" name="path" value="`+currentPage+`">
                         <div class="cart-actions">
-                          <input type="hidden" name="idCd" value="`+cd.idCd+`">
+                          <input type="hidden" name="`+type+`" value="`+id+`">
                           <button class="remove-item">`+removeElement+`</button>
                           <p class="price">`+"€"+cd.prezzo+`</p>
                         </div>

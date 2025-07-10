@@ -101,6 +101,27 @@ public class QueryDelete {
         return rc1;
     }
 
+    public Contenere2 deleteContenere2(int idUtente, int idVinile) throws SQLException {
+        QuerySelect qs = new QuerySelect(conn);
+        ArrayList<Contenere2> c2s = qs.getAllContenere2();
+        Contenere2 rc2 = new Contenere2();
+
+        for(Contenere2 c2 : c2s){
+            if((c2.getIdVinile()== idVinile) && (c2.getIdUtente() == idUtente)){
+                rc2.setIdCarrello(c2.getIdCarrello());
+                rc2.setIdUtente(c2.getIdUtente());
+                rc2.setIdVinile(c2.getIdVinile());
+                rc2.setQtaVinile(c2.getQtaVinile());
+            }
+        }
+
+        String query = "DELETE FROM contenere2 WHERE Id_Utente=" + idUtente + " and Id_vinile = " + idVinile;
+        DeleteMYSQL delete = new DeleteMYSQL(conn);
+        delete.delete(query);
+
+        return rc2;
+    }
+
 
     public Selezionare1 deleteSelezionare1(int idUtente, int idCd){
         QuerySelect qs = new QuerySelect(conn);

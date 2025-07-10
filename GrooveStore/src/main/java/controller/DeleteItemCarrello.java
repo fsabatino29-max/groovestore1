@@ -41,15 +41,25 @@ public class DeleteItemCarrello extends HttpServlet {
             throw new RuntimeException(e);
         }
 
-        Integer idCd = Integer.parseInt(req.getParameter("idCd"));
-
-        try {
-            qd.deleteContenere1(idUtente,idCd);
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
+        String idCd = req.getParameter("idCd");
+        if(idCd != null){
+            try {
+                qd.deleteContenere1(idUtente, Integer.parseInt(idCd));
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
         }
 
-        RequestDispatcher dispatcher = req.getRequestDispatcher("./");
+        String idVinile = req.getParameter("idVinile");
+        if(idVinile != null) {
+            try {
+                qd.deleteContenere2(idUtente, Integer.parseInt(idVinile));
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        }
+
+        RequestDispatcher dispatcher = req.getRequestDispatcher(req.getParameter("path"));
         dispatcher.forward(req, resp);
 
     }

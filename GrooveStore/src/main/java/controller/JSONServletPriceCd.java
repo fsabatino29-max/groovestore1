@@ -44,7 +44,7 @@ public class JSONServletPriceCd extends HttpServlet {
         }
 
         if(cds.isEmpty()){
-            System.out.println("Nessun CD trovato per il prezzo: " + price);
+            //System.out.println("Nessun CD trovato per il prezzo: " + price);
             response.getWriter().write("[]");
         }else{
             System.out.println(cds.get(0).toString());

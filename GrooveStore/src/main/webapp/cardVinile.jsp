@@ -20,7 +20,7 @@
 </head>
 <body>
 <%
-    CardVinile cardVinile = (CardVinile) request.getAttribute("card");
+    CardVinile cardVinile = (CardVinile) request.getAttribute("cardVinile");
 
     Utente u = (Utente) session.getAttribute("utente");
 
@@ -73,10 +73,10 @@
 
                 if (flag) {
         %>
-                <form action="delete-preferiti-servlet-cd" method="post">
-                    <input type="hidden" name="idCd" value="<%= idVinile %>">
+                <form action="delete-preferiti-servlet" method="post">
+                    <input type="hidden" name="idVinile" value="<%= idVinile %>">
                     <input type="hidden" name="path" value="null">
-                    <input type="hidden" name="nomeCd" value="null">
+                    <input type="hidden" name="nomeVinile" value="null">
                     <button class="btn1">
                         <svg class="heart2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
                             <!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
@@ -89,10 +89,10 @@
                     <%
         } else {
         %>
-                <form action="preferiti-servlet-cd" method="post">
-                    <input type="hidden" name="idCd" value="<%= idVinile %>">
+                <form action="preferiti-servlet" method="post">
+                    <input type="hidden" name="idVinile" value="<%= idVinile %>">
                     <input type="hidden" name="path" value="null">
-                    <input type="hidden" name="nomeCd" value="null">
+                    <input type="hidden" name="nomeVinile" value="null">
                     <button class="btn1">
                         <svg class="heart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
                             <!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
@@ -108,7 +108,7 @@
     </div>
     <div class="tilt">
         <div class="img">
-            <a href="visualizzaCd.jsp?nomeCd=<%=cardVinile.getNomeVinile()%>">
+            <a href="visualizzaVinile.jsp?nomeVinile=<%=cardVinile.getNomeVinile()%>&path-prev=vinile.jsp">
                 <img src="<%=cardVinile.getImmagine1() %>" alt="Cd">
             </a>
         </div>
@@ -129,6 +129,18 @@
                 if(u == null){
 
             %>
+            <form action="add-vinili-to-cart-servlet" method="post">
+                <input type="hidden" name="path" value="vinile.jsp">
+                <button class="btn">
+                    <span>Add to Cart</span>
+                    <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2">
+                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <path d="M16 10a4 4 0 01-8 0"/>
+                    </svg>
+                </button>
+            </form>
 
             <%
             }else if(u != null){
@@ -139,8 +151,9 @@
                     throw new RuntimeException(e);
                 }
             %>
-            <form action="add-to-cart-servlet" method="post">
-                <input type="hidden" name="idCd" value="<%= idVinile %>">
+            <form action="add-vinili-to-cart-servlet" method="post">
+                <input type="hidden" name="idVinile" value="<%= idVinile %>">
+                <input type="hidden" name="path" value="vinile.jsp">
                 <button class="btn">
                     <span>Add to Cart</span>
                     <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"

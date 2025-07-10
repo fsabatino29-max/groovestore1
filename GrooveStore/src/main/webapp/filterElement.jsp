@@ -1,4 +1,8 @@
-<%--
+<%@ page import="model.sql.Connessione" %>
+<%@ page import="java.sql.Connection" %>
+<%@ page import="model.query.QuerySelect" %>
+<%@ page import="java.util.ArrayList" %>
+<%@ page import="java.sql.SQLException" %><%--
   Created by IntelliJ IDEA.
   User: casor
   Date: 18/06/2025
@@ -23,7 +27,7 @@
     <label for="searchInput" class="label-search">Cerca</label>
     <div class="search-box">
     <%-- <form onsubmit="ricerca(searchInput.value); return false;" style="display: contents"> --%>
-            <input type="text" id="searchInput" name="searchInput" placeholder="Cerca un artista...">
+            <input type="text" id="searchInput" name="searchInput" placeholder="Cerca un cd...">
             <button type="submit">
                 <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
                     <!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
@@ -48,7 +52,6 @@
             int maxPrice = 0;
             try {
                 maxPrice = qs2.getMaxPrice();
-                System.out.println(maxPrice);
             } catch (SQLException e) {
                 throw new RuntimeException(e);
             }%>

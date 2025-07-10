@@ -31,6 +31,9 @@ public class DeletePreferitiServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        String path = req.getParameter("path");
+        String nomeVinile = req.getParameter("nomeVinile");
+
         //Istanzio la connessione e riprendo tutti gli utenti
         Connessione c = new Connessione();
         Connection conn = c.connessione();
@@ -54,7 +57,12 @@ public class DeletePreferitiServlet extends HttpServlet {
 
         Selezionare2 s2 = qd.deleteSelezionare2(idUtente,idVinile);
 
-        RequestDispatcher dispatcher = req.getRequestDispatcher("./");
-        dispatcher.forward((ServletRequest) req, (ServletResponse) resp);
+        if(path.equals("index.jsp")){
+            RequestDispatcher dispatcher = req.getRequestDispatcher("./");
+            dispatcher.forward((ServletRequest) req, (ServletResponse) resp);
+        }else if(path.equals("null")){
+            RequestDispatcher dispatcher = req.getRequestDispatcher("./vinile.jsp");
+            dispatcher.forward((ServletRequest) req, (ServletResponse) resp);
+        }
     }
 }

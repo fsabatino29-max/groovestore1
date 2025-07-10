@@ -47,7 +47,7 @@ public class JSONServletGenderCd2 extends HttpServlet {
         }
 
         String genere = request.getParameter("genere");
-        System.out.println(genere);
+        //System.out.println(genere);
         if(genere.equals("all")){
             ArrayList<CardPreferiti> cds = new ArrayList<>();
 

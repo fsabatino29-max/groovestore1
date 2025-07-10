@@ -38,7 +38,7 @@
 <%
     if(u == null){
         String popupMessage = (String) request.getAttribute("message");
-        System.out.println(popupMessage);
+        //System.out.println(popupMessage);
         if (popupMessage != null) {
             if (request.getAttribute("type").equals("wrong")){
 %>

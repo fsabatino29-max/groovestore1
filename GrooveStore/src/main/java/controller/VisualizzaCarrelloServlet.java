@@ -10,6 +10,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import model.bean.CarrelloContenere1Cd;
+import model.bean.CarrelloContenere2Vinile;
 import model.bean.Utente;
 import model.query.QuerySelect;
 import model.sql.Connessione;
@@ -50,20 +51,47 @@ public class VisualizzaCarrelloServlet extends HttpServlet {
         }
 
         ArrayList<CarrelloContenere1Cd> cc1cd = new ArrayList<>();
+        ArrayList<CarrelloContenere2Vinile> cc2vinile = new ArrayList<>();
         try {
             cc1cd = qs.visuallizzaContenutoCarrelloCd(idUtente);
+            cc2vinile = qs.visuallizzaContenutoCarrelloVinile(idUtente);
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
 
-        if(cc1cd.isEmpty()){
+        if(cc1cd.isEmpty() && cc2vinile.isEmpty()){
             resp.getWriter().write("[]");
-        }else{
+        }else if(cc2vinile.isEmpty()){
             resp.getWriter().append("[");
             for (int i = 0; i < cc1cd.size(); i++) {
                 resp.getWriter().append(cc1cd.get(i).toJSON());
                 //System.out.println(cc1cd.get(i).toString());
                 if (i != cc1cd.size() - 1) {
+                    resp.getWriter().append(",");
+                }
+            }
+            resp.getWriter().append("]");
+        }else if(cc1cd.isEmpty()){
+            resp.getWriter().append("[");
+            for (int i = 0; i < cc2vinile.size(); i++) {
+                resp.getWriter().append(cc2vinile.get(i).toJSON());
+                if (i != cc2vinile.size() - 1) {
+                    resp.getWriter().append(",");
+                }
+            }
+            resp.getWriter().append("]");
+        }else {
+            resp.getWriter().append("[");
+            for (int i = 0; i < cc1cd.size(); i++) {
+                resp.getWriter().append(cc1cd.get(i).toJSON());
+                if (i != cc1cd.size() - 1) {
+                    resp.getWriter().append(",");
+                }
+            }
+            resp.getWriter().append(",");
+            for (int i = 0; i < cc2vinile.size(); i++) {
+                resp.getWriter().append(cc2vinile.get(i).toJSON());
+                if (i != cc2vinile.size() - 1) {
                     resp.getWriter().append(",");
                 }
             }

@@ -52,17 +52,17 @@
     <!-- Full-width images with number and caption text -->
     <div class="mySlides fade">
         <img src="./images/ShopHome.png" style="width:100%">
-        <div class="text">Caption Text</div>
+        <div class="text">Rivivi la magia del suono analogico: vinili e CD selezionati per veri appassionati.</div>
     </div>
 
     <div class="mySlides fade">
         <img src="./images/LucheHome.png" style="width:100%">
-        <div class="text">Caption Two</div>
+        <div class="text">Qualcosa di grande sta per arrivare... Riuscirai a indovinare chi?</div>
     </div>
 
     <div class="mySlides fade">
         <img src="./images/DrakeHome.png" style="width:100%">
-        <div class="text">Caption Three</div>
+        <div class="text"></div>
     </div>
 
     <!-- Next and previous buttons -->
@@ -88,7 +88,7 @@
             //Riprendiamo i valori del database
             ArrayList<CardHome> cards = new ArrayList<>();
             try {
-                cards = qs.getVinileArtista();
+                cards = qs.getVinileArtistaIndex();
             } catch (SQLException e) {
                 throw new RuntimeException(e);
             }

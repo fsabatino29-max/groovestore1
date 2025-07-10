@@ -7,7 +7,7 @@
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ page import="model.bean.Utente" %>
-<%@ include file="navbar.jsp" %>
+
 <%
     Utente utente = (Utente) session.getAttribute("utente");
     String msg   = (String) request.getAttribute("message");
@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="css/areaRiservataUtente.css">
 </head>
 <body>
-
+<%@ include file="navbar.jsp" %>
 <div class="container rounded bg-white mt-5 mb-5">
     <div class="row">
         <!-- Sidebar sinistra -->

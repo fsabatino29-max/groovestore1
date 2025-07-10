@@ -108,8 +108,6 @@ public class AddToCartServlet extends HttpServlet {
                 }
             }
 
-            System.out.println(flag);
-
             if (flag) {
                 qi.insertContenere1(c1);
             }

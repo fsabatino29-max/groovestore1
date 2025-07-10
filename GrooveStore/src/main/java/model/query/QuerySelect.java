@@ -175,6 +175,23 @@ public class QuerySelect {
         return c;
     }
 
+    public Vinile getVinileByName(String titolo) throws SQLException {
+        String query = "SELECT * FROM Vinile WHERE Nome = '" + titolo + "'";
+        ResultSet rs = select.select(query);
+        Vinile v = new Vinile();
+
+        if (rs.next()) {
+            v.setId(rs.getInt(1));
+            v.setGenere(rs.getString(2));
+            v.setNome(rs.getString(3));
+            v.setPrezzo(rs.getDouble(4));
+            v.setQuantita(rs.getInt(5));
+            v.setImmagine1(rs.getString(6));
+        }
+
+        return v;
+    }
+
     public ArrayList<Cd> getAllCd() throws SQLException {
         String query = "SELECT * FROM Cd";
         ResultSet rs = select.select(query);
@@ -342,7 +359,30 @@ public class QuerySelect {
         return selezionare2s;
     }
 
-    public ArrayList<CardHome> getVinileArtista() throws SQLException {
+    public ArrayList<CardVinile> getVinileArtista() throws SQLException {
+        String query = "SELECT A.Nome_Artista,V.Nome,V.Genere,V.Prezzo,V.Quantita,V.Immagine1 " +
+                "FROM artisti as A INNER JOIN produrre2 as p on A.Id_Artista = p.Id_Artista " +
+                "INNER JOIN vinile as v on p.Id_vinile = v.Id_vinile";
+
+        ResultSet rs = select.select(query);
+        ArrayList<CardVinile> cards = new ArrayList<>();
+
+        while (rs.next()) {
+            CardVinile cv = new CardVinile();
+            cv.setNomeArtista(rs.getString(1));
+            cv.setNomeVinile(rs.getString(2));
+            cv.setGenereVinile(rs.getString(3));
+            cv.setPrezzo(rs.getDouble(4));
+            cv.setQuantita(rs.getInt(5));
+            cv.setImmagine1(rs.getString(6));
+
+            cards.add(cv);
+        }
+
+        return cards;
+    }
+
+    public ArrayList<CardHome> getVinileArtistaIndex() throws SQLException {
         String query = "SELECT A.Nome_Artista,V.Nome,V.Genere,V.Prezzo,V.Quantita,V.Immagine1 " +
                 "FROM artisti as A INNER JOIN produrre2 as p on A.Id_Artista = p.Id_Artista " +
                 "INNER JOIN vinile as v on p.Id_vinile = v.Id_vinile";
@@ -493,6 +533,29 @@ public class QuerySelect {
         return cards;
     }
 
+    public ArrayList<CardVinile> getCardArtistaVinileByName(String titolo) throws SQLException {
+        String query = "SELECT a.Nome_Artista,v.Nome,v.Genere,v.Prezzo,v.Quantita,v.Immagine1 " +
+                "FROM artisti as a INNER JOIN produrre2 as p on a.Id_Artista = p.Id_Artista " +
+                "INNER JOIN vinile as v on p.Id_vinile = v.Id_vinile " +
+                "WHERE v.Nome LIKE '%" + titolo + "%'";
+        ResultSet rs = select.select(query);
+        ArrayList<CardVinile> cards = new ArrayList<>();
+
+        while (rs.next()) {
+            CardVinile cv = new CardVinile();
+            cv.setNomeArtista(rs.getString(1));
+            cv.setNomeVinile(rs.getString(2));
+            cv.setGenereVinile(rs.getString(3));
+            cv.setPrezzo(rs.getDouble(4));
+            cv.setQuantita(rs.getInt(5));
+            cv.setImmagine1(rs.getString(6));
+
+            cards.add(cv);
+        }
+
+        return cards;
+    }
+
     public ArrayList<CardPreferiti> getCardPreferitiByName(String titolo,int idUtente) throws SQLException {
         String query = "SELECT a.Nome_Artista, cd.Nome, cd.Genere, cd.Prezzo, cd.Quantita,cd.Immagine1, cd.Immagine2, cd.Id_cd " +
                 "FROM groovestore.cd AS cd " +
@@ -522,8 +585,48 @@ public class QuerySelect {
         return cards;
     }
 
+    public ArrayList<CardPreferitiVinile> getCardPreferitiVinileByName(String titolo,int idUtente) throws SQLException {
+        String query = "SELECT a.Nome_Artista, v.Nome, v.Genere, v.Prezzo, v.Quantita,v.Immagine1, v.Id_vinile " +
+                "FROM vinile AS v " +
+                "INNER JOIN produrre2 AS p ON v.Id_vinile = p.Id_vinile " +
+                "INNER JOIN artisti AS a ON p.Id_Artista = a.Id_Artista " +
+                "WHERE v.Nome LIKE '%"+titolo+"%'";
+
+        ResultSet rs = select.select(query);
+        ArrayList<CardPreferitiVinile> cards = new ArrayList<>();
+
+        while (rs.next()) {
+            CardPreferitiVinile cdf = new CardPreferitiVinile();
+            cdf.setNomeArtista(rs.getString(1));
+            cdf.setNomeVinile(rs.getString(2));
+            cdf.setGenereVinile(rs.getString(3));
+            cdf.setPrezzo(rs.getDouble(4));
+            cdf.setQuantita(rs.getInt(5));
+            cdf.setImmagine1(rs.getString(6));
+            cdf.setIdUtente(idUtente);
+            cdf.setIdVinile(rs.getInt(7));
+            cdf.setPreferito(false);
+
+            cards.add(cdf);
+        }
+
+        return cards;
+    }
+
     public ArrayList<String> getDistinctAllGenere() throws SQLException {
         String query = "Select distinct Genere from cd";
+        ResultSet rs = select.select(query);
+        ArrayList<String> gen = new ArrayList<>();
+
+        while (rs.next()){
+            String s = rs.getString(1);
+            gen.add(s);
+        }
+        return gen;
+    }
+
+    public ArrayList<String> getDistinctAllGenereVinile() throws SQLException {
+        String query = "Select distinct Genere from Vinile";
         ResultSet rs = select.select(query);
         ArrayList<String> gen = new ArrayList<>();
 
@@ -557,6 +660,28 @@ public class QuerySelect {
         return cards;
     }
 
+    public ArrayList<CardVinile> getVinileByGenere(String genere) throws SQLException {
+        String query = "SELECT a.Nome_Artista,v.Nome,v.Genere,v.Prezzo,v.Quantita,v.Immagine1 " +
+                "FROM artisti as a INNER JOIN produrre2 as p on a.Id_Artista = p.Id_Artista " +
+                "INNER JOIN Vinile as v on p.Id_vinile = v.Id_Vinile " +
+                "WHERE v.Genere = '" + genere + "'";
+        ResultSet rs = select.select(query);
+        ArrayList<CardVinile> cards = new ArrayList<>();
+
+        while (rs.next()) {
+            CardVinile cv = new CardVinile();
+            cv.setNomeArtista(rs.getString(1));
+            cv.setNomeVinile(rs.getString(2));
+            cv.setGenereVinile(rs.getString(3));
+            cv.setPrezzo(rs.getDouble(4));
+            cv.setQuantita(rs.getInt(5));
+            cv.setImmagine1(rs.getString(6));
+
+            cards.add(cv);
+        }
+        return cards;
+    }
+
     public ArrayList<CardCd> getCdByAllGenere() throws SQLException {
         String query = "SELECT a.Nome_Artista,c.Nome,c.Genere,c.Prezzo,c.Quantita,c.Immagine1,c.Immagine2 " +
                 "FROM artisti as a INNER JOIN produrre1 as p on a.Id_Artista = p.Id_Artista " +
@@ -579,6 +704,29 @@ public class QuerySelect {
         return cards;
     }
 
+
+    public ArrayList<CardVinile> getVinileByAllGenere() throws SQLException {
+        String query = "SELECT a.Nome_Artista,v.Nome,v.Genere,v.Prezzo,v.Quantita,v.Immagine1 " +
+                "FROM artisti as a INNER JOIN produrre2 as p on a.Id_Artista = p.Id_Artista " +
+                "INNER JOIN Vinile as v on p.Id_vinile = v.Id_Vinile ";
+        ResultSet rs = select.select(query);
+        ArrayList<CardVinile> cards = new ArrayList<>();
+
+        while (rs.next()) {
+            CardVinile cv = new CardVinile();
+            cv.setNomeArtista(rs.getString(1));
+            cv.setNomeVinile(rs.getString(2));
+            cv.setGenereVinile(rs.getString(3));
+            cv.setPrezzo(rs.getDouble(4));
+            cv.setQuantita(rs.getInt(5));
+            cv.setImmagine1(rs.getString(6));
+
+            cards.add(cv);
+        }
+        return cards;
+    }
+
+
     public ArrayList<CardPreferiti> getCardPreferitiAllGender(int idUtente) throws SQLException {
         String query = "SELECT a.Nome_Artista, cd.Nome, cd.Genere, cd.Prezzo, cd.Quantita,cd.Immagine1, cd.Immagine2, cd.Id_cd " +
                 "FROM groovestore.cd AS cd " +
@@ -599,6 +747,33 @@ public class QuerySelect {
             cdf.setImmagine2(rs.getString(7));
             cdf.setIdUtente(idUtente);
             cdf.setIdCd(rs.getInt(8));
+            cdf.setPreferito(false);
+
+            cards.add(cdf);
+        }
+
+        return cards;
+    }
+
+    public ArrayList<CardPreferitiVinile> getCardPreferitiVinileAllGender(int idUtente) throws SQLException {
+        String query = "SELECT a.Nome_Artista, v.Nome, v.Genere, v.Prezzo, v.Quantita,v.Immagine1, v.Id_vinile " +
+                "FROM vinile AS v " +
+                "INNER JOIN produrre2 AS p ON v.Id_vinile = p.Id_vinile " +
+                "INNER JOIN artisti AS a ON p.Id_Artista = a.Id_Artista ";
+
+        ResultSet rs = select.select(query);
+        ArrayList<CardPreferitiVinile> cards = new ArrayList<>();
+
+        while (rs.next()) {
+            CardPreferitiVinile cdf = new CardPreferitiVinile();
+            cdf.setNomeArtista(rs.getString(1));
+            cdf.setNomeVinile(rs.getString(2));
+            cdf.setGenereVinile(rs.getString(3));
+            cdf.setPrezzo(rs.getDouble(4));
+            cdf.setQuantita(rs.getInt(5));
+            cdf.setImmagine1(rs.getString(6));
+            cdf.setIdUtente(idUtente);
+            cdf.setIdVinile(rs.getInt(7));
             cdf.setPreferito(false);
 
             cards.add(cdf);
@@ -657,8 +832,48 @@ public class QuerySelect {
         return cards;
     }
 
+
+    public ArrayList<CardPreferitiVinile> getCardPreferitiVinileByGender(int idUtente, String gender) throws SQLException {
+        String query = "SELECT a.Nome_Artista, v.Nome, v.Genere, v.Prezzo, v.Quantita,v.Immagine1, v.Id_vinile " +
+                "FROM vinile AS v " +
+                "INNER JOIN produrre2 AS p ON v.Id_vinile = p.Id_vinile " +
+                "INNER JOIN artisti AS a ON p.Id_Artista = a.Id_Artista " +
+                "WHERE v.Genere = '" +gender+ "'";
+
+        ResultSet rs = select.select(query);
+        ArrayList<CardPreferitiVinile> cards = new ArrayList<>();
+
+        while (rs.next()) {
+            CardPreferitiVinile cdf = new CardPreferitiVinile();
+            cdf.setNomeArtista(rs.getString(1));
+            cdf.setNomeVinile(rs.getString(2));
+            cdf.setGenereVinile(rs.getString(3));
+            cdf.setPrezzo(rs.getDouble(4));
+            cdf.setQuantita(rs.getInt(5));
+            cdf.setImmagine1(rs.getString(6));
+            cdf.setIdUtente(idUtente);
+            cdf.setIdVinile(rs.getInt(7));
+            cdf.setPreferito(false);
+
+            cards.add(cdf);
+        }
+
+        return cards;
+    }
+
     public int getMaxPrice() throws SQLException {
         String query = "SELECT MAX(Prezzo) from cd";
+        ResultSet rs = select.select(query);
+        int maxPrice = 0;
+
+        while (rs.next()){
+            maxPrice = rs.getInt(1);
+        }
+        return maxPrice;
+    }
+
+    public int getMaxPriceVinile() throws SQLException {
+        String query = "SELECT MAX(Prezzo) from vinile";
         ResultSet rs = select.select(query);
         int maxPrice = 0;
 
@@ -691,6 +906,29 @@ public class QuerySelect {
         return cards;
     }
 
+
+    public ArrayList<CardVinile> getVinileByPrice(int price) throws SQLException {
+        String query = "SELECT a.Nome_Artista,v.Nome,v.Genere,v.Prezzo,v.Quantita,v.Immagine1 " +
+                "FROM artisti as a INNER JOIN produrre2 as p on a.Id_Artista = p.Id_Artista " +
+                "INNER JOIN vinile as v on p.Id_vinile = v.Id_vinile " +
+                "WHERE v.Prezzo <=" + price;
+        ResultSet rs = select.select(query);
+        ArrayList<CardVinile> cards = new ArrayList<>();
+
+        while (rs.next()) {
+            CardVinile cv = new CardVinile();
+            cv.setNomeArtista(rs.getString(1));
+            cv.setNomeVinile(rs.getString(2));
+            cv.setGenereVinile(rs.getString(3));
+            cv.setPrezzo(rs.getDouble(4));
+            cv.setQuantita(rs.getInt(5));
+            cv.setImmagine1(rs.getString(6));
+
+            cards.add(cv);
+        }
+        return cards;
+    }
+
     public ArrayList<CardPreferiti> getCdByPricePreferiti(int idUtente,int price) throws SQLException{
         String query = "SELECT a.Nome_Artista, cd.Nome, cd.Genere, cd.Prezzo, cd.Quantita,cd.Immagine1, cd.Immagine2, cd.Id_cd " +
                 "FROM groovestore.cd AS cd " +
@@ -711,6 +949,34 @@ public class QuerySelect {
             cdf.setImmagine2(rs.getString(7));
             cdf.setIdUtente(idUtente);
             cdf.setIdCd(rs.getInt(8));
+            cdf.setPreferito(false);
+
+            cards.add(cdf);
+        }
+
+        return cards;
+    }
+
+    public ArrayList<CardPreferitiVinile> getVinileByPricePreferiti(int idUtente,int price) throws SQLException{
+        String query = "SELECT a.Nome_Artista, v.Nome, v.Genere, v.Prezzo, v.Quantita,v.Immagine1, v.Id_vinile " +
+                "FROM vinile AS v " +
+                "INNER JOIN produrre2 AS p ON v.Id_vinile = p.Id_vinile " +
+                "INNER JOIN artisti AS a ON p.Id_Artista = a.Id_Artista " +
+                "WHERE v.Prezzo <=" + price;
+
+        ResultSet rs = select.select(query);
+        ArrayList<CardPreferitiVinile> cards = new ArrayList<>();
+
+        while (rs.next()) {
+            CardPreferitiVinile cdf = new CardPreferitiVinile();
+            cdf.setNomeArtista(rs.getString(1));
+            cdf.setNomeVinile(rs.getString(2));
+            cdf.setGenereVinile(rs.getString(3));
+            cdf.setPrezzo(rs.getDouble(4));
+            cdf.setQuantita(rs.getInt(5));
+            cdf.setImmagine1(rs.getString(6));
+            cdf.setIdUtente(idUtente);
+            cdf.setIdVinile(rs.getInt(7));
             cdf.setPreferito(false);
 
             cards.add(cdf);
@@ -766,6 +1032,34 @@ public class QuerySelect {
 
         }
         return carCd;
+    }
+
+    public ArrayList<CarrelloContenere2Vinile> visuallizzaContenutoCarrelloVinile(int idUtente) throws SQLException {
+        String query = "SELECT a.Nome_Artista, v.Nome, v.Genere, v.Prezzo, v.Immagine1, c2.Qta_vinile, c2.Id_Carrello, c2.Id_Vinile, c2.Id_Utente " +
+                "FROM carrello AS car " +
+                "INNER JOIN groovestore.contenere2 AS c2 ON car.Id_Carrello = c2.Id_Carrello AND car.Id_Utente = c2.Id_Utente " +
+                "INNER JOIN groovestore.vinile AS v ON c2.Id_Vinile = v.Id_Vinile " +
+                "INNER JOIN groovestore.produrre2 p on v.Id_Vinile = p.Id_Vinile " +
+                "INNER JOIN groovestore.artisti a on p.Id_Artista = a.Id_Artista " +
+                "WHERE car.Id_Utente= " + idUtente;
+        ResultSet rs = select.select(query);
+        ArrayList<CarrelloContenere2Vinile> carVinile = new ArrayList<>();
+
+        while (rs.next()){
+            CarrelloContenere2Vinile c = new CarrelloContenere2Vinile();
+            c.setNomeArtista(rs.getString(1));
+            c.setNomeVinile(rs.getString(2));
+            c.setGenereVinile(rs.getString(3));
+            c.setPrezzo(rs.getDouble(4));
+            c.setImmagine1(rs.getString(5));
+            c.setQtaCd(rs.getInt(6));
+            c.setIdCarrello(rs.getInt(7));
+            c.setIdVinile(rs.getInt(8));
+            c.setIdUtente(rs.getInt(9));
+            carVinile.add(c);
+
+        }
+        return carVinile;
     }
 
     public Utente getUtenteByEmail(String email) throws SQLException {

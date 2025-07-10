@@ -46,6 +46,30 @@ public class CardVinile {
         return immagine1;
     }
 
+    public void setNomeArtista(String nomeArtista) {
+        this.nomeArtista = nomeArtista;
+    }
+
+    public void setNomeVinile(String nomeVinile) {
+        this.nomeVinile = nomeVinile;
+    }
+
+    public void setGenereVinile(String genereVinile) {
+        this.genereVinile = genereVinile;
+    }
+
+    public void setPrezzo(double prezzo) {
+        this.prezzo = prezzo;
+    }
+
+    public void setQuantita(int quantita) {
+        this.quantita = quantita;
+    }
+
+    public void setImmagine1(String immagine1) {
+        this.immagine1 = immagine1;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof CardVinile that)) return false;
@@ -64,7 +88,11 @@ public class CardVinile {
                 '}';
     }
 
-    public String toJSON(){
-        return "{\"nomeArtista\":\""+nomeArtista+"\",\"nomeVinile\":\""+nomeVinile+"\",\"genereVinile\":\""+genereVinile+"\",\"prezzo\":\""+prezzo+"\",\"quantita\":\""+quantita+"\",\"immagine1\":\""+immagine1+"\"}";
+    public String toJSON() {
+        return "{\"nomeArtista\":\""+nomeArtista+"\",\"nomeVinile\":\"" + nomeVinile + "\"," +
+                "\"genereVinile\":\"" + genereVinile + "\"," +
+                "\"prezzo\":" + prezzo + "," +
+                "\"quantita\":" + quantita + "," +
+                "\"immagine1\":\"" + immagine1 +"\"}";
     }
 }

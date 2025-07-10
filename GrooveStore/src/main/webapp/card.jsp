@@ -79,6 +79,8 @@
 
         <form action="delete-preferiti-servlet" method="post">
             <input type="hidden" name="idVinile" value="<%= idVinile %>">
+            <input type="hidden" name="path" value="index.jsp">
+            <input type="hidden" name="nomeVinile" value="null">
             <button class="btn1">
                 <svg class="heart2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
                     <!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
@@ -93,6 +95,8 @@
         %>
         <form action="preferiti-servlet" method="post">
             <input type="hidden" name="idVinile" value="<%= idVinile %>">
+            <input type="hidden" name="path" value="index.jsp">
+            <input type="hidden" name="nomeVinile" value="null">
             <button class="btn1">
                 <svg class="heart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
                     <!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->

@@ -91,10 +91,10 @@
 
                             if (flag) {
                     %>
-                    <form action="delete-preferiti-servlet-cd" method="post">
-                        <input type="hidden" name="idCd" value="<%= v.getId() %>">
+                    <form action="delete-preferiti-servlet" method="post">
+                        <input type="hidden" name="idVinile" value="<%= v.getId() %>">
                         <input type="hidden" name="path" value="null">
-                        <input type="hidden" name="nomeCd" value="null">
+                        <input type="hidden" name="nomeVinile" value="null">
                         <button class="btn1">
                             <svg class="heart2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
                                 <!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
@@ -107,10 +107,10 @@
                     <%
                     } else {
                     %>
-                    <form action="preferiti-servlet-cd" method="post">
-                        <input type="hidden" name="idCd" value="<%= v.getId() %>">
+                    <form action="preferiti-servlet" method="post">
+                        <input type="hidden" name="idVinile" value="<%= v.getId() %>">
                         <input type="hidden" name="path" value="null">
-                        <input type="hidden" name="nomeCd" value="null">
+                        <input type="hidden" name="nomeVinile" value="null">
                         <button class="btn1">
                             <svg class="heart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
                                 <!--!Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
@@ -126,7 +126,7 @@
                 </div>
                 <div class="tilt">
                     <div class="img">
-                        <a href="visualizzaCd.jsp?nomeCd=<%=v.getNome()%>">
+                        <a href="visualizzaVinile.jsp?nomeVinile=<%=v.getNome()%>&path-prev=visualizzaArtisti.jsp?id_artista=<%=artisti.get(idArtista).getId()%>">
                             <img src="<%=v.getImmagine1()%>" alt="Cd">
                         </a>
                     </div>
@@ -146,8 +146,8 @@
                             if(u == null){
 
                         %>
-                        <form action="add-to-cart-servlet" method="post">
-                            <input type="hidden" name="path" value="cd.jsp">
+                        <form action="add-vinili-to-cart-servlet" method="post">
+                            <input type="hidden" name="path" value="vinile.jsp">
                             <button class="btn">
                                 <span>Add to Cart</span>
                                 <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -162,8 +162,8 @@
                         <%
                         }else if(u != null){
                         %>
-                        <form action="add-to-cart-servlet" method="post">
-                            <input type="hidden" name="idCd" value="<%= v.getId() %>">
+                        <form action="add-vinili-to-cart-servlet" method="post">
+                            <input type="hidden" name="idVinile" value="<%= v.getId() %>">
                             <button class="btn">
                                 <span>Add to Cart</span>
                                 <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -308,7 +308,7 @@
                         %>
                         <form action="add-to-cart-servlet" method="post">
                             <input type="hidden" name="idCd" value="<%= cd.getId() %>">
-                            <input type="hidden" name="path" value="cd.jsp">
+                            <input type="hidden" name="path" value="visualizzaArtisti.jsp?id_artista=<%=artisti.get(idArtista).getId()%>">
                             <button class="btn">
                                 <span>Add to Cart</span>
                                 <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"

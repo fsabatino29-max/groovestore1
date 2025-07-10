@@ -29,8 +29,8 @@ public class LoginServlet extends HttpServlet {
         //Riprendo i parametri dalla form
         String email = req.getParameter("username");
         String password = req.getParameter("password");
-        System.out.println("Email: " + email);
-        System.out.println("Pass: " + password);
+        //System.out.println("Email: " + email);
+        //System.out.println("Pass: " + password);
 
         //Istanzio la connessione e riprendo tutti gli utenti
         Connessione c = new Connessione();
