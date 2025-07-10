@@ -80,6 +80,7 @@
         <form action="delete-preferiti-servlet" method="post">
             <input type="hidden" name="idVinile" value="<%= idVinile %>">
             <input type="hidden" name="path" value="index.jsp">
+            <input type="hidden" name="path-prev" value="index.jsp">
             <input type="hidden" name="nomeVinile" value="null">
             <button class="btn1">
                 <svg class="heart2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -96,6 +97,7 @@
         <form action="preferiti-servlet" method="post">
             <input type="hidden" name="idVinile" value="<%= idVinile %>">
             <input type="hidden" name="path" value="index.jsp">
+            <input type="hidden" name="path-prev" value="index.jsp">
             <input type="hidden" name="nomeVinile" value="null">
             <button class="btn1">
                 <svg class="heart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -114,8 +116,11 @@
 
     </div>
     <div class="tilt">
-        <div class="img"><img
-                src="<%=cardHome.getImmagine1() %>" alt="Vinile"></div>
+        <div class="img">
+        <a href="visualizzaVinile.jsp?nomeVinile=<%=cardHome.getNomeVinile()%>&path-prev=index.jsp">
+        <img src="<%=cardHome.getImmagine1() %>" alt="Vinile">
+        </a>
+        </div>
     </div>
     <div class="info">
         <div class="cat">Genere: <%=cardHome.getGenereVinile() %>
@@ -129,15 +134,49 @@
                 <!-- <span class="old">$2,499</span> -->
                 <span class="new">€<%=cardHome.getPrezzo() %></span>
             </div>
-            <button class="btn">
-                <span>Add to Cart</span>
-                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                     stroke-width="2">
-                    <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4"/>
-                    <line x1="3" y1="6" x2="21" y2="6"/>
-                    <path d="M16 10a4 4 0 01-8 0"/>
-                </svg>
-            </button>
+
+            <%
+                if(u == null){
+
+            %>
+            <form action="add-vinili-to-cart-servlet" method="post">
+                <input type="hidden" name="path" value="vinile.jsp">
+                <button class="btn">
+                    <span>Add to Cart</span>
+                    <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2">
+                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <path d="M16 10a4 4 0 01-8 0"/>
+                    </svg>
+                </button>
+            </form>
+
+            <%
+            }else if(u != null){
+                int idVinile =0;
+                try {
+                    idVinile = qs.getVinileByCard(cardHome).getId();
+                } catch (SQLException e) {
+                    throw new RuntimeException(e);
+                }
+            %>
+            <form action="add-vinili-to-cart-servlet" method="post">
+                <input type="hidden" name="idVinile" value="<%= idVinile %>">
+                <input type="hidden" name="path" value="index.jsp">
+                <button class="btn">
+                    <span>Add to Cart</span>
+                    <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2">
+                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <path d="M16 10a4 4 0 01-8 0"/>
+                    </svg>
+                </button>
+            </form>
+            <%
+                }
+            %>
         </div>
         <div class="meta">
             <div class="stock">In Stock: <%=cardHome.getQuantita() %>
