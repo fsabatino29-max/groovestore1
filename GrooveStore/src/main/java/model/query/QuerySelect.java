@@ -1250,7 +1250,7 @@ public class QuerySelect {
             ps.setString(1, email);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
-                    return new Utente(
+                    Utente utente = new Utente(
                             rs.getString("Nome"),
                             rs.getString("Cognome"),
                             rs.getString("Email"),
@@ -1262,10 +1262,40 @@ public class QuerySelect {
                             rs.getString("CAP"),
                             rs.getString("Provincia")
                     );
+                    int idFromDb = rs.getInt("Id_Utente");
+                    utente.setId(idFromDb);
+                    return utente;
                 }
             }
         }
         return null;
     }
+
+
+    public ArrayList<Ordini> getOrdiniByUtente(int idUtente) throws SQLException {
+        String query = "SELECT Codice_Ordine, Data_Ordine, totale " +
+                "FROM ordini " +
+                "WHERE Id_Utente = ? " +
+                "ORDER BY Data_Ordine DESC";
+
+        ArrayList<Ordini> ordini = new ArrayList<>();
+
+        try (PreparedStatement ps = conn.prepareStatement(query)) {
+            ps.setInt(1, idUtente);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Ordini o = new Ordini();
+                    o.setCodiceOrdine(rs.getInt("Codice_Ordine"));
+                    o.setDataOrdine(rs.getString("Data_Ordine"));
+                    o.setTotale(rs.getDouble("totale"));
+                    ordini.add(o);
+                }
+            }
+        }
+
+        return ordini;
+    }
+
+
 
 }

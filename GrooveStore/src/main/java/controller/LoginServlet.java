@@ -62,7 +62,10 @@ public class LoginServlet extends HttpServlet {
                 if ((email.equals(u.getEmail())) && (password.equals(u.getPass()))) {
                     address = "./index.jsp";
                     HttpSession session = req.getSession(true);
-                    session.setAttribute("utente", new Utente(u.getNome(), u.getCognome(), u.getEmail(), MD5.crypt(u.getPass()), u.getData_nascita(), u.getTelefono(), u.getCitta(), u.getVia(), u.getCap(), u.getProvincia()));
+                    Utente utenteSessione = new Utente(u.getNome(), u.getCognome(), u.getEmail(), MD5.crypt(u.getPass()), u.getData_nascita(), u.getTelefono(), u.getCitta(), u.getVia(), u.getCap(), u.getProvincia());
+                    utenteSessione.setId(u.getId());
+                    session.setAttribute("utente", utenteSessione);
+
                     req.setAttribute("message","Login effettuato con successo <br>" +
                             "Benvenuto " + u.getNome());
                     req.setAttribute("type","success");
