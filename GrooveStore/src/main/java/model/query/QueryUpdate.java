@@ -12,14 +12,14 @@ public class QueryUpdate {
         this.conn = conn;
     }
 
-    public void updateAccessorio(Accessorio a, double prezzo, int qta) {
+    public void updateAccessorio(String img1,String nome,String descrizione,double prezzo,int quantita,int idAccessorio) {
         UpdateMYSQL update = new UpdateMYSQL(conn);
-        String query = "UPDATE Accessorio SET Nome = '" + a.getNome() +
+        String query = "UPDATE Accessorio SET Nome = '" + nome +
                 "', Prezzo = " + prezzo +
-                ", Quantita = " + qta +
-                ", Descrizione = '" + a.getDescrizione() +
-                "', Immagine1 = '" + a.getImmagine1() +
-                "' WHERE Id_accessorio = " + a.getId();
+                ", Quantita = " + quantita +
+                ", Descrizione = '" + descrizione +
+                "', Immagine1 = '" + img1 +
+                "' WHERE Id_accessorio = " + idAccessorio;
         update.update(query);
     }
 
@@ -38,15 +38,15 @@ public class QueryUpdate {
         update.update(query);
     }
 
-    public void updateCd(Cd cd, double prezzo, int qta) {
+    public void updateCd(String img1, String img2 ,String nome, String genere, double prezzo, int qta, int idCd) {
         UpdateMYSQL update = new UpdateMYSQL(conn);
-        String query = "UPDATE Cd SET Genere = '" + cd.getGenere() +
-                "', Nome = '" + cd.getNome() +
+        String query = "UPDATE Cd SET Genere = '" + genere +
+                "', Nome = '" + nome +
                 "', Prezzo = " + prezzo +
                 ", Quantita = " + qta +
-                ", Immagine1 = '" + cd.getImmagine1() +
-                "', Immagine2 = '" + cd.getImmagine2() +
-                "' WHERE Id_cd = " + cd.getId();
+                ", Immagine1 = '" + img1 +
+                "', Immagine2 = '" + img2 +
+                "' WHERE Id_cd = " + idCd;
         update.update(query);
     }
 
@@ -121,14 +121,14 @@ public class QueryUpdate {
         update.update(query);
     }
 
-    public void updateVinile(Vinile v, double prezzo, int qta) {
+    public void updateVinile(String img1, String nome, String genere, double prezzo, int qta, int idVinile) {
         UpdateMYSQL update = new UpdateMYSQL(conn);
-        String query = "UPDATE Vinile SET Genere = '" + v.getGenere() +
-                "', Nome = '" + v.getNome() +
+        String query = "UPDATE Vinile SET Genere = '" + genere +
+                "', Nome = '" + nome +
                 "', Prezzo = " + prezzo +
                 ", Quantita = " + qta +
-                ", Immagine1 = '" + v.getImmagine1() +
-                "' WHERE Id_Vinile = " + v.getId();
+                ", Immagine1 = '" + img1 +
+                "' WHERE Id_Vinile = " + idVinile;
         update.update(query);
     }
 

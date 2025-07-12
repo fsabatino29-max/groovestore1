@@ -50,17 +50,23 @@
 
 
   <%
-    if (session.getAttribute("utente") == null) {
+    if (session.getAttribute("utente") == null && session.getAttribute("admin") == null) {
   %>
   <script src="js/ricerca1Vinile.js"></script>
   <script src="js/genderFilterVinile.js"></script>
   <script src="js/priceFilterVinile.js"></script>
   <%
-  } else {
+  } else if(session.getAttribute("utente") != null && session.getAttribute("admin") == null){
   %>
   <script src="js/ricerca2Vinile.js"></script>
   <script src="js/genderFilterVinile2.js"></script>
   <script src="js/priceFilterVinile2.js"></script>
+  <%
+    } else if (session.getAttribute("utente") == null && session.getAttribute("admin") != null){
+  %>
+  <script src="js/admin/ricercaVinileAdmin.js"></script>
+  <script src="js/admin/genderFilterVinileAdmin.js"></script>
+  <script src="js/admin/priceFilterVinileAdmin.js"></script>
   <%
     }
   %>

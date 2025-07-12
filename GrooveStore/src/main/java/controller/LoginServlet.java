@@ -76,7 +76,7 @@ public class LoginServlet extends HttpServlet {
             }
         }
 
-        System.out.println("Address : " + address);
+        //System.out.println("Address : " + address);
 
         RequestDispatcher dispatcher = req.getRequestDispatcher(address);
         dispatcher.forward((ServletRequest) req, (ServletResponse) resp);

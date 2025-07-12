@@ -161,6 +161,17 @@
     transform: translateY(-2px);
 }
 
+.trash{
+    width: 20px;
+    height: auto;
+    transition: fill 0.3s;
+}
+
+.trash:hover{
+    fill:black;
+}
+
+
 .heart{
     width: 20px;
     height: auto;

@@ -57,17 +57,24 @@
 </div>
 
 <%
-    if (session.getAttribute("utente") == null) {
+    if (session.getAttribute("utente") == null && session.getAttribute("admin") == null) {
 %>
 <script src="js/ricerca1.js"></script>
 <script src="js/genderFilterCd.js"></script>
 <script src="js/priceFilterCd.js"></script>
 <%
-} else {
+} else if(session.getAttribute("utente") != null && session.getAttribute("admin") == null){
 %>
 <script src="js/ricerca2.js"></script>
 <script src="js/genderFilterCd2.js"></script>
 <script src="js/priceFilterCd2.js"></script>
+<%
+    }else if(session.getAttribute("utente") == null && session.getAttribute("admin") != null){
+
+%>
+<script src="js/admin/ricercaCdAdmin.js"></script>
+<script src="js/admin/genderFilterCdAdmin.js"></script>
+<script src="js/admin/priceFilterCdAdmin.js"></script>
 <%
     }
 %>

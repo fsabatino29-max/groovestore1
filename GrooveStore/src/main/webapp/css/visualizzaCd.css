@@ -61,6 +61,16 @@ svg.heart {
     cursor: pointer;
 }
 
+.trash{
+    width: 20px;
+    height: auto;
+    transition: fill 0.3s;
+}
+
+.trash:hover{
+    fill:black;
+}
+
 svg.heart:hover {
     fill: red;
 }

@@ -51,6 +51,17 @@ img {
     font-size: 12px;
 }
 
+.trash{
+    width: 20px;
+    height: auto;
+    transition: fill 0.3s;
+}
+
+.trash:hover{
+    fill:black;
+}
+
+
 svg.heart {
 
     height: 24px;

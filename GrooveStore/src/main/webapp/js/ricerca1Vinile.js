@@ -12,7 +12,6 @@ document.addEventListener("DOMContentLoaded", function () {
         xhttp.onreadystatechange = function () {
             if (this.readyState === 4 && this.status === 200) {
                 let result = JSON.parse(this.responseText);
-                console.log(result);
                 const hidden = document.getElementById("hidden");
                 hidden.innerHTML = "";
                 if(result.length == 0){

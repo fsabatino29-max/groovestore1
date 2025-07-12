@@ -51,15 +51,20 @@
 
 
 <%
-    if (session.getAttribute("utente") == null) {
+    if (session.getAttribute("utente") == null && session.getAttribute("admin") == null) {
 %>
 <script src="./js/ricerca1Accessorio.js"></script>
 <script src="./js/priceFilterAccessorio.js"></script>
 <%
-} else {
+} else if(session.getAttribute("utente") != null && session.getAttribute("admin") == null){
 %>
 <script src="./js/ricerca2Accessorio.js"></script>
 <script src="./js/priceFilterAccessorio2.js"></script>
+<%
+    }else{
+%>
+<script src="js/admin/ricercaAccessorioAdmin.js"></script>
+<script src="js/admin/priceFilterAccessorioAdmin.js"></script>
 <%
     }
 %>

@@ -39,7 +39,7 @@ public class JSONServletVinile extends HttpServlet{
         ArrayList<CardVinile>cvsfiltrati = new ArrayList<>();
 
         try {
-        cvs = qs.getCardArtistaVinileByName(nome);
+        cvs = qs.getCardArtistaVinileLikeName(nome);
             for (CardVinile cd : cvs) {
                 if (cd.getNomeVinile().toUpperCase(Locale.ROOT).contains(nome.toUpperCase(Locale.ROOT))) {
                     cvsfiltrati.add(cd);

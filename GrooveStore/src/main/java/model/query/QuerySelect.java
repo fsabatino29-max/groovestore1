@@ -586,11 +586,34 @@ public class QuerySelect {
         return cards;
     }
 
-    public ArrayList<CardVinile> getCardArtistaVinileByName(String titolo) throws SQLException {
+    public ArrayList<CardVinile> getCardArtistaVinileLikeName(String titolo) throws SQLException {
         String query = "SELECT a.Nome_Artista,v.Nome,v.Genere,v.Prezzo,v.Quantita,v.Immagine1 " +
                 "FROM artisti as a INNER JOIN produrre2 as p on a.Id_Artista = p.Id_Artista " +
                 "INNER JOIN vinile as v on p.Id_vinile = v.Id_vinile " +
                 "WHERE v.Nome LIKE '%" + titolo + "%'";
+        ResultSet rs = select.select(query);
+        ArrayList<CardVinile> cards = new ArrayList<>();
+
+        while (rs.next()) {
+            CardVinile cv = new CardVinile();
+            cv.setNomeArtista(rs.getString(1));
+            cv.setNomeVinile(rs.getString(2));
+            cv.setGenereVinile(rs.getString(3));
+            cv.setPrezzo(rs.getDouble(4));
+            cv.setQuantita(rs.getInt(5));
+            cv.setImmagine1(rs.getString(6));
+
+            cards.add(cv);
+        }
+
+        return cards;
+    }
+
+    public ArrayList<CardVinile> getCardArtistaVinileByName(String titolo) throws SQLException {
+        String query = "SELECT a.Nome_Artista,v.Nome,v.Genere,v.Prezzo,v.Quantita,v.Immagine1 " +
+                "FROM artisti as a INNER JOIN produrre2 as p on a.Id_Artista = p.Id_Artista " +
+                "INNER JOIN vinile as v on p.Id_vinile = v.Id_vinile " +
+                "WHERE v.Nome = '" + titolo + "'";
         ResultSet rs = select.select(query);
         ArrayList<CardVinile> cards = new ArrayList<>();
 

@@ -167,6 +167,17 @@
     transition: fill 0.3s;
 }
 
+.trash{
+    width: 20px;
+    height: auto;
+    transition: fill 0.3s;
+}
+
+.trash:hover{
+    fill:black;
+}
+
+
 .heart:hover{
     fill:red;
 }
