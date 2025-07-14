@@ -9,6 +9,11 @@ public class Produrre1 {
     public Produrre1() {
     }
 
+    public Produrre1(int idCd, int idArtista) {
+        this.idCd = idCd;
+        this.idArtista = idArtista;
+    }
+
     public int getIdCd() {
         return idCd;
     }

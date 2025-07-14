@@ -109,4 +109,19 @@ public class QueryInsert {
                 v.getQuantita() + ", '" + v.getImmagine1() + "')";
         insert.insert(query);
     }
+
+    public void insertProdurre1(Produrre1 p1) {
+        InsertMYSQL insert = new InsertMYSQL(conn);
+        String query = "INSERT INTO produrre1(Id_cd, Id_Artista) VALUES " +
+                "(" + p1.getIdCd() + ", " + p1.getIdArtista() + ")";
+        insert.insert(query);
+    }
+
+    public void insertProdurre2(Produrre2 p2) {
+        InsertMYSQL insert = new InsertMYSQL(conn);
+        String query = "INSERT INTO produrre2(Id_vinile, Id_Artista) VALUES " +
+                "(" + p2.getIdVinile() + ", " + p2.getIdArtista() + ")";
+        insert.insert(query);
+    }
+
 }

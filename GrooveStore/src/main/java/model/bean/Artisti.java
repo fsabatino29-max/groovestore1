@@ -131,4 +131,20 @@ public class Artisti {
                 ", immagine2='" + immagine2 + '\'' +
                 '}';
     }
+
+    public String toJSON() {
+        return "{" +
+                "\"idArtista\":" + id + "," +
+                "\"nome\":\"" + nome + "\"," +
+                "\"nazionalita\":\"" + nazionalita + "\"," +
+                "\"genere\":\"" + genere + "\"," +
+                "\"giorno_nascita\":" + giorno_nascita + "," +
+                "\"mese_nascita\":" + mese_nascita + ","+
+                "\"anno_nascita\":" + anno_nascita + "," +
+                "\"descrizione\":\"" + descrizione + "\"," +
+                "\"immagine1\":\"" + immagine1 + "\"," +
+                "\"immagine2\":\"" + immagine2 + "\"" +
+                '}';
+    }
+
 }

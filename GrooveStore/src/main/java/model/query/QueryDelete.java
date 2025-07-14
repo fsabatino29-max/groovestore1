@@ -40,7 +40,7 @@ public class QueryDelete {
         QuerySelect qs = new QuerySelect(conn);
         Artisti a = qs.getArtistiById(id);
 
-        String query = "DELETE FROM Artista WHERE Id_Artista = " + id;
+        String query = "DELETE FROM Artisti WHERE Id_Artista = " + id;
         DeleteMYSQL delete = new DeleteMYSQL(conn);
         delete.delete(query);
 

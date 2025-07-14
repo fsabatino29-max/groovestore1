@@ -23,7 +23,7 @@ public class QueryUpdate {
         update.update(query);
     }
 
-    public void updateArtista(Artisti a, String descrizione) {
+    public void updateArtista(Artisti a,int id) {
         UpdateMYSQL update = new UpdateMYSQL(conn);
         String query = "UPDATE Artisti SET Nome_Artista = '" + a.getNome() +
                 "', Nazionalita = '" + a.getNazionalita() +
@@ -31,10 +31,10 @@ public class QueryUpdate {
                 "', Giorno_Nascita = " + a.getGiorno_nascita() +
                 ", Mese_Nascita = " + a.getMese_nascita() +
                 ", Anno_Nascita = " + a.getAnno_nascita() +
-                ", Descrizione = '" + descrizione +
+                ", Descrizione = '" + a.getDescrizione() +
                 "', img1 = '" + a.getImmagine1() +
                 "', img2 = '" + a.getImmagine2() +
-                "' WHERE Id_Artista = " + a.getId();
+                "' WHERE Id_Artista = " + id;
         update.update(query);
     }
 

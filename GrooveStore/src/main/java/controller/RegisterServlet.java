@@ -44,6 +44,7 @@ public class RegisterServlet extends HttpServlet {
         String provincia = req.getParameter("provincia");
 
         //stampa di controllo che i parametri venghino presi correttamente
+       /*
         System.out.println("Nome : " + nome);
         System.out.println("Cognome : " + cognome);
         System.out.println("Email : " + email);
@@ -54,6 +55,7 @@ public class RegisterServlet extends HttpServlet {
         System.out.println("Via : " + via);
         System.out.println("Cap : " + cap);
         System.out.println("Provincia : " + provincia);
+        */
 
         //istanza della connessione
         Connessione c = new Connessione();

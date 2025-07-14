@@ -34,9 +34,15 @@
 
     <!-- Colonna a destra per profilo e carrello -->
         <div class="nav-right">
+            <%
+                if(session.getAttribute("admin") == null){
+            %>
             <button type="button" class="btn3" onclick="openCart()">
                 <i class="fas fa-shopping-cart"></i>
             </button>
+            <%
+                }
+            %>
             <%
                 if(session.getAttribute("utente") != null){
                     %>

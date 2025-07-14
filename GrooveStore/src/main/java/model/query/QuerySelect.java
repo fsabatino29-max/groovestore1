@@ -126,6 +126,27 @@ public class QuerySelect {
         return a;
     }
 
+    public Artisti getArtistiByName(String name) throws SQLException {
+        String query = "SELECT * FROM Artisti WHERE Nome_Artista = '" + name + "'";
+        ResultSet rs = select.select(query);
+        Artisti a = new Artisti();
+
+        if (rs.next()) {
+            a.setId(rs.getInt(1));
+            a.setNome(rs.getString(2));
+            a.setNazionalita(rs.getString(3));
+            a.setGenere(rs.getString(4));
+            a.setGiorno_nascita(rs.getInt(5));
+            a.setMese_nascita(rs.getInt(6));
+            a.setAnno_nascita(rs.getInt(7));
+            a.setDescrizione(rs.getString(8));
+            a.setImmagine1(rs.getString(9));
+            a.setImmagine2(rs.getString(10));
+        }
+
+        return a;
+    }
+
     public String getArtistiByCd(int idCd) throws SQLException {
         String query = "SELECT a.Nome_Artista FROM Cd as c " +
                 "INNER JOIN Produrre1 as p1 on c.Id_cd = p1.Id_cd " +
