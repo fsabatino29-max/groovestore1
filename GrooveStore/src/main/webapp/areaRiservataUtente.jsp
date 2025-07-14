@@ -14,7 +14,6 @@
 <%@ page import="java.sql.Connection" %>
 <%@ page import="model.sql.Connessione" %>
 
-
 <%
     Utente utente = (Utente) session.getAttribute("utente");
 
@@ -22,43 +21,41 @@
     if(view == null) view = "dati";
 
     String msg   = (String) request.getAttribute("message");
-    String type  = (String) request.getAttribute("type");  // "success" | "fail"
+    String type  = (String) request.getAttribute("type");
 
     Connessione c = new Connessione();
     Connection conn = c.connessione();
     QuerySelect qs = new QuerySelect(conn);
 
     ArrayList<Ordini> ordini = qs.getOrdiniByUtente(utente.getId());
-
 %>
 <%
     if ("logout".equals(request.getParameter("action"))) {
         session.invalidate();
-        response.sendRedirect("index.jsp"); // o "login.jsp"
+        response.sendRedirect("index.jsp");
         return;
     }
 %>
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
     <meta charset="UTF-8">
     <title>Area Riservata</title>
     <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/areaRiservataUtente.css">
 </head>
 <body>
 <%@ include file="navbar.jsp" %>
-<div class="container rounded bg-white mt-5 mb-5">
-    <div class="row">
-        <!-- Sidebar sinistra -->
-        <div class="col-md-3 border-end text-center p-4">
-            <img class="rounded-circle mb-3" width="80" src="images/logo_GrooveStore.png" alt="Logo">
-            <h5 class="fw-bold"><%= utente.getNome() %> <%= utente.getCognome() %></h5>
-            <p class="text-muted"><%= utente.getEmail() %></p>
 
-            <div class="menu-vertical mt-4">
+<div class="container">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <img class="user-img" src="images/logo_GrooveStore.png" alt="Logo">
+            <h5><%= utente.getNome() %> <%= utente.getCognome() %></h5>
+            <p class="email"><%= utente.getEmail() %></p>
+
+            <div class="menu-vertical">
                 <ul class="menu-list">
                     <li class="<% if ("dati".equals(view)) { %>active<% } %>">
                         <a href="areaRiservataUtente.jsp?view=dati">Dati Personali</a>
@@ -73,107 +70,91 @@
             </div>
         </div>
 
-
-        <!-- Colonna centrale -->
-        <div class="col-md-5 border-end">
-            <div class="p-4">
+        <!-- Contenuto centrale -->
+        <div class="content">
+            <div class="inner-content">
                 <% if ("ordini".equals(view)) { %>
-                <h4 class="mb-4">I tuoi ordini</h4>
+                <h4>I tuoi ordini</h4>
                 <% if (ordini != null && !ordini.isEmpty()) {
                     int numeroOrdine = 0;
                     for (Ordini ordine : ordini) {
-                        numeroOrdine++;%>
-                <div class="card mb-2">
-                    <div class="card-body p-2">
-                        <p class="mb-1"><strong>Ordine #<%= numeroOrdine %></strong></p>
-                        <p class="mb-1 small">Data: <%= ordine.getDataOrdine() %></p>
-                        <p class="mb-1 small">Totale: €<%= ordine.getTotale() %></p>
-                    </div>
+                        numeroOrdine++;
+                %>
+                <div class="card">
+                    <p><strong>Ordine #<%= numeroOrdine %></strong></p>
+                    <p>Data: <%= ordine.getDataOrdine() %></p>
+                    <p>Totale: €<%= ordine.getTotale() %></p>
                 </div>
-                <% }
-                } else { %>
+                <% } } else { %>
                 <p class="text-muted">Nessun ordine trovato.</p>
                 <% } %>
 
                 <% } else { %>
-                <h4 class="mb-4">Dati Personali</h4>
-
+                <h4>Dati Personali</h4>
                 <% if (msg != null) {
-                    String alert = "success".equals(type) ? "alert-success" : "alert-danger"; %>
-                <div class="alert <%= alert %> alert-dismissible fade show" role="alert">
+                    String alertClass = "success".equals(type) ? "alert-success" : "alert-danger"; %>
+                <div class="alert <%= alertClass %>">
                     <%= msg %>
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 </div>
                 <% } %>
 
                 <form action="areaRiservata-modifica-servlet" method="post">
-                    <div class="row mb-3">
-                        <div class="col-md-6">
-                            <label class="form-label small">Nome</label>
-                            <input type="text" class="form-control" name="nome" value="<%= utente.getNome() %>">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nome</label>
+                            <input type="text" name="nome" value="<%= utente.getNome() %>">
                         </div>
-                        <div class="col-md-6">
-                            <label class="form-label small">Cognome</label>
-                            <input type="text" class="form-control" name="cognome" value="<%= utente.getCognome() %>">
+                        <div class="form-group">
+                            <label>Cognome</label>
+                            <input type="text" name="cognome" value="<%= utente.getCognome() %>">
                         </div>
                     </div>
 
-                    <div class="mb-3">
-                        <label class="form-label small">Data di nascita</label>
-                        <input type="date" class="form-control" name="data_nascita" value="<%= utente.getData_nascita() %>">
+                    <div class="form-group">
+                        <label>Data di nascita</label>
+                        <input type="date" name="data_nascita" value="<%= utente.getData_nascita() %>">
                     </div>
 
-                    <div class="mb-3">
-                        <label class="form-label small">Cellulare</label>
-                        <input type="text" class="form-control" name="telefono" value="<%= utente.getTelefono() %>">
+                    <div class="form-group">
+                        <label>Cellulare</label>
+                        <input type="text" name="telefono" value="<%= utente.getTelefono() %>">
                     </div>
 
-                    <div class="mb-3">
-                        <label class="form-label small">Indirizzo</label>
-                        <input type="text" class="form-control" name="via" value="<%= utente.getVia() %>">
+                    <div class="form-group">
+                        <label>Indirizzo</label>
+                        <input type="text" name="via" value="<%= utente.getVia() %>">
                     </div>
 
-                    <div class="mb-3">
-                        <label class="form-label small">CAP</label>
-                        <input type="text" class="form-control" name="cap" value="<%= utente.getCap() %>">
+                    <div class="form-group">
+                        <label>CAP</label>
+                        <input type="text" name="cap" value="<%= utente.getCap() %>">
                     </div>
 
-                    <div class="mb-3">
-                        <label class="form-label small">Provincia</label>
-                        <input type="text" class="form-control" name="provincia" value="<%= utente.getProvincia() %>">
+                    <div class="form-group">
+                        <label>Provincia</label>
+                        <input type="text" name="provincia" value="<%= utente.getProvincia() %>">
                     </div>
 
-                    <div class="mb-3">
-                        <label class="form-label small">Città</label>
-                        <input type="text" class="form-control" name="citta" value="<%= utente.getCitta() %>">
+                    <div class="form-group">
+                        <label>Città</label>
+                        <input type="text" name="citta" value="<%= utente.getCitta() %>">
                     </div>
 
-                    <div class="mb-3">
-                        <label class="form-label small">Email</label>
-                        <input type="email" class="form-control" name="email" value="<%= utente.getEmail() %>" readonly>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="email" value="<%= utente.getEmail() %>" readonly>
                     </div>
 
-                    <div class="text-center mt-4">
-                        <button type="submit" class="btn profile-button">Salva Dati</button>
+                    <div class="form-actions">
+                        <button type="submit" class="profile-button">Salva Dati</button>
                     </div>
                 </form>
                 <% } %>
             </div>
         </div>
-
-        <div class="col-md-4">
-            <div class="p-4 d-flex flex-column justify-content-between h-100">
-
-            </div>
-        </div>
-
     </div>
 </div>
-<%@ include file="footer.jsp" %>
 
+<%@ include file="footer.jsp" %>
 </body>
 </html>
-
-
-
-
