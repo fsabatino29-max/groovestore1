@@ -96,7 +96,7 @@ public class RegisterServlet extends HttpServlet {
         }
 
         //Reinderizziamo in base al caso
-        System.out.println("Address : " + address);
+        //System.out.println("Address : " + address);
         RequestDispatcher dispatcher = req.getRequestDispatcher(address);
         dispatcher.forward((ServletRequest) req, (ServletResponse) resp);
     }

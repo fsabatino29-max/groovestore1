@@ -14,7 +14,16 @@ public class Ordini {
     public Ordini() {
     }
 
-    public Ordini(int codiceOrdine, String dataOrdine, String stato, String metodoPagamento, double totale) {
+    public Ordini(int idCarrello, int idUtente, String dataOrdine, String stato, String metodoPagamento, double totale) {
+        this.idCarrello = idCarrello;
+        this.idUtente = idUtente;
+        this.dataOrdine = dataOrdine;
+        this.stato = stato;
+        this.metodoPagamento = metodoPagamento;
+        this.totale = totale;
+    }
+
+    public Ordini(int codiceOrdine,String dataOrdine, String stato, String metodoPagamento, double totale) {
         this.codiceOrdine = codiceOrdine;
         this.dataOrdine = dataOrdine;
         this.stato = stato;
@@ -97,4 +106,17 @@ public class Ordini {
                 ", totale=" + totale +
                 '}';
     }
+
+    public String toJSON() {
+        return "{" +
+                "\"codiceOrdine\":" + codiceOrdine + "," +
+                "\"idCarrello\":" + idCarrello + "," +
+                "\"idUtente\":" + idUtente + "," +
+                "\"dataOrdine\":\"" + dataOrdine + "\"," +
+                "\"stato\":\"" + stato + "\"," +
+                "\"metodoPagamento\":\"" + metodoPagamento + "\"," +
+                "\"totale\":" + totale +
+                '}';
+    }
+
 }

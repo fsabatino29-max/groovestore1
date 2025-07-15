@@ -101,6 +101,27 @@ public class QueryDelete {
         return rc1;
     }
 
+    public Contenere1 deleteContenere1Carrello(int idUtente) throws SQLException {
+        QuerySelect qs = new QuerySelect(conn);
+        ArrayList<Contenere1> c1s = qs.getAllContenere1();
+        Contenere1 rc1 = new Contenere1();
+
+        for(Contenere1 c1 : c1s){
+            if((c1.getIdUtente() == idUtente)){
+                rc1.setIdCarrello(c1.getIdCarrello());
+                rc1.setIdUtente(c1.getIdUtente());
+                rc1.setIdCd(c1.getIdCd());
+                rc1.setQtaCd(c1.getQtaCd());
+            }
+        }
+
+        String query = "DELETE FROM contenere1 WHERE Id_Utente=" + idUtente;
+        DeleteMYSQL delete = new DeleteMYSQL(conn);
+        delete.delete(query);
+
+        return rc1;
+    }
+
     public Contenere2 deleteContenere2(int idUtente, int idVinile) throws SQLException {
         QuerySelect qs = new QuerySelect(conn);
         ArrayList<Contenere2> c2s = qs.getAllContenere2();
@@ -122,6 +143,27 @@ public class QueryDelete {
         return rc2;
     }
 
+    public Contenere2 deleteContenere2Carrello(int idUtente) throws SQLException {
+        QuerySelect qs = new QuerySelect(conn);
+        ArrayList<Contenere2> c2s = qs.getAllContenere2();
+        Contenere2 rc2 = new Contenere2();
+
+        for(Contenere2 c2 : c2s){
+            if((c2.getIdUtente() == idUtente)){
+                rc2.setIdCarrello(c2.getIdCarrello());
+                rc2.setIdUtente(c2.getIdUtente());
+                rc2.setIdVinile(c2.getIdVinile());
+                rc2.setQtaVinile(c2.getQtaVinile());
+            }
+        }
+
+        String query = "DELETE FROM contenere2 WHERE Id_Utente=" + idUtente;
+        DeleteMYSQL delete = new DeleteMYSQL(conn);
+        delete.delete(query);
+
+        return rc2;
+    }
+
     public Contenere3 deleteContenere3(int idUtente, int idAccessorio) throws SQLException {
         QuerySelect qs = new QuerySelect(conn);
         ArrayList<Contenere3> c3s = qs.getAllContenere3();
@@ -137,6 +179,27 @@ public class QueryDelete {
         }
 
         String query = "DELETE FROM contenere3 WHERE Id_Utente=" + idUtente + " and Id_Accessorio=" + idAccessorio;
+        DeleteMYSQL delete = new DeleteMYSQL(conn);
+        delete.delete(query);
+
+        return rc3;
+    }
+
+    public Contenere3 deleteContenere3Carrello(int idUtente) throws SQLException {
+        QuerySelect qs = new QuerySelect(conn);
+        ArrayList<Contenere3> c3s = qs.getAllContenere3();
+        Contenere3 rc3 = new Contenere3();
+
+        for(Contenere3 c3 : c3s){
+            if((c3.getIdUtente() == idUtente)){
+                rc3.setIdCarrello(c3.getIdCarrello());
+                rc3.setIdUtente(c3.getIdUtente());
+                rc3.setIdAccessorio(c3.getIdAccessorio());
+                rc3.setQtaAccessorio(c3.getQtaAccessorio());
+            }
+        }
+
+        String query = "DELETE FROM contenere3 WHERE Id_Utente=" + idUtente;
         DeleteMYSQL delete = new DeleteMYSQL(conn);
         delete.delete(query);
 

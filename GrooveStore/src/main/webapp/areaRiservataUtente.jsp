@@ -6,13 +6,12 @@
   To change this template use File | Settings | File Templates.
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ page import="model.bean.Utente" %>
-<%@ page import="model.bean.Ordini" %>
 <%@ page import="java.util.List" %>
 <%@ page import="model.query.QuerySelect" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.sql.Connection" %>
 <%@ page import="model.sql.Connessione" %>
+<%@ page import="model.bean.*" %>
 
 <%
     Utente utente = (Utente) session.getAttribute("utente");
@@ -84,6 +83,52 @@
                     <p><strong>Ordine #<%= numeroOrdine %></strong></p>
                     <p>Data: <%= ordine.getDataOrdine() %></p>
                     <p>Totale: €<%= ordine.getTotale() %></p>
+                    <hr>
+                    <%
+                        ArrayList<CarrelloContenereProdotti> ccp = qs.getAllArchivio();
+
+                        for (int i = 0; i < ccp.size(); i++) {
+                            if(ccp.get(i).getIdUtente() == utente.getId() && ccp.get(i).getCodiceOrdine() == ordine.getCodiceOrdine()){
+                                if(ccp.get(i).getTipo().equals("idCd")){
+                                    Cd cd = qs.getCdById(ccp.get(i).getIdProdotto());
+                    %>
+                    <div class="carrello-box">
+                        <img src="<%=cd.getImmagine1()%>" alt="immagine" class="carrello-img" />
+                    <div class="carrello-info">
+                        <strong><%=ccp.get(i).getNomeProdotto()%></strong><br>
+                        <small>Quantità: <%=ccp.get(i).getQtaProdotto()%> </small><br>
+                        <small>€<%=ccp.get(i).getPrezzoProdotto()%></small>
+                    </div>
+                </div>
+                    <%
+                                }else if(ccp.get(i).getTipo().equals("idVinile")){
+                                    Vinile vin = qs.getVinileById(ccp.get(i).getIdProdotto());
+                    %>
+                    <div class="carrello-box">
+                        <img src="<%=vin.getImmagine1()%>" alt="immagine" class="carrello-img" />
+                        <div class="carrello-info">
+                            <strong><%=ccp.get(i).getNomeProdotto()%></strong><br>
+                            <small>Quantità: <%=ccp.get(i).getQtaProdotto()%> </small><br>
+                            <small>€<%=ccp.get(i).getPrezzoProdotto()%></small>
+                        </div>
+                    </div>
+                    <%
+                                }else if(ccp.get(i).getTipo().equals("idAccessorio")){
+                                    Accessorio acc = qs.getAccessorioById(ccp.get(i).getIdProdotto());
+                    %>
+                    <div class="carrello-box">
+                        <img src="<%=acc.getImmagine1()%>" alt="immagine" class="carrello-img" />
+                        <div class="carrello-info">
+                            <strong><%=ccp.get(i).getNomeProdotto()%></strong><br>
+                            <small>Quantità: <%=ccp.get(i).getQtaProdotto()%> </small><br>
+                            <small>€<%=ccp.get(i).getPrezzoProdotto()%></small>
+                        </div>
+                    </div>
+                    <%
+                                }
+                            }
+                        }
+                    %>
                 </div>
                 <% } } else { %>
                 <p class="text-muted">Nessun ordine trovato.</p>

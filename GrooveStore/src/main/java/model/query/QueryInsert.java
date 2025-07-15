@@ -124,4 +124,10 @@ public class QueryInsert {
         insert.insert(query);
     }
 
+    public void insertArchivio(CarrelloContenereProdotti ccp){
+        InsertMYSQL insert = new InsertMYSQL(conn);
+        String query = "INSERT INTO archivioordini (idArchivio, codiceOrdine, idCarrello, idUtente, idProdotto, tipo, nomeProdotto, qta, prezzoProdotto) VALUES " +
+                "(" + ccp.getId() + ", " + ccp.getCodiceOrdine() + ", " + ccp.getIdCarrello() + ", " + ccp.getIdUtente() + ", " + ccp.getIdProdotto() + ", '" + ccp.getTipo() + "', '" + ccp.getNomeProdotto() + "', " + ccp.getQtaProdotto() + ", " + ccp.getPrezzoProdotto() + ")";
+        insert.insert(query);
+    }
 }

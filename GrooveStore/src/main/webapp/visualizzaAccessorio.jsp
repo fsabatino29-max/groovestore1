@@ -188,10 +188,14 @@
       <h1>€<%=acc.getPrezzo()%></h1>
       <form action="add-accessorio-to-cart-servlet" method="post">
         <div class="shop-wrapper">
+          <%
+            if(acc.getQuantita() != 0){
+          %>
           <div class="quantita-wrapper">
             <label for="quantita-input"></label>
             <input type="number" class="quantita-input" name="quantita-input" placeholder="1" min="1" max="<%=acc.getQuantita()%>">
           </div>
+
           <%
             if(u == null){
           %>
@@ -227,10 +231,14 @@
               <path d="M16 10a4 4 0 01-8 0"/>
             </svg>
           </button>
+        <%
+            }
+          }
+        %>
         </div>
       </form>
       <%
-            }
+
         }else{
         int idAccessorio = 0;
         try {

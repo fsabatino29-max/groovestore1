@@ -101,7 +101,19 @@
     </div>
     <div class="tot" style="color: #000000"><%-- vedere js per l'impelentazione del div --%></div>
     <div class="checkout-container">
+        <%
+            if(session.getAttribute("utente") == null){
+        %>
         <button class="checkout-btn">Checkout</button>
+        <%
+            }else{
+        %>
+        <a href="checkout.jsp">
+        <button class="checkout-btn" >Checkout</button>
+        </a>
+        <%
+            }
+        %>
     </div>
 </div>
 

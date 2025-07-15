@@ -1317,6 +1317,27 @@ public class QuerySelect {
         return ordini;
     }
 
+    public ArrayList<CarrelloContenereProdotti> getAllArchivio() throws SQLException {
+        String query = "SELECT * FROM archivioordini";
+        ResultSet rs = select.select(query);
+        ArrayList<CarrelloContenereProdotti> ccps = new ArrayList<>();
 
+        while (rs.next()) {
+            CarrelloContenereProdotti ccp = new CarrelloContenereProdotti();
+            ccp.setId(rs.getInt(1));
+            ccp.setCodiceOrdine(rs.getInt(2));
+            ccp.setIdCarrello(rs.getInt(3));
+            ccp.setIdUtente(rs.getInt(4));
+            ccp.setIdProdotto(rs.getInt(5));
+            ccp.setTipo(rs.getString(6));
+            ccp.setNomeProdotto(rs.getString(7));
+            ccp.setQtaProdotto(rs.getInt(8));
+            ccp.setPrezzoProdotto(rs.getDouble(9));
+
+            ccps.add(ccp);
+        }
+
+        return ccps;
+    }
 
 }

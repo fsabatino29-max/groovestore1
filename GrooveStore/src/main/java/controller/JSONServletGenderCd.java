@@ -32,7 +32,7 @@ public class JSONServletGenderCd extends HttpServlet {
         QuerySelect qs = new QuerySelect(c);
 
         String genere = request.getParameter("genere");
-        System.out.println(genere);
+        //System.out.println(genere);
         if(genere.equals("all")){
             ArrayList<CardCd> cds = new ArrayList<>();
 

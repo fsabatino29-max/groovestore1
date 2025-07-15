@@ -183,6 +183,9 @@
             <form action="add-to-cart-servlet" method="post">
                 <input type="hidden" name="idCd" value="<%= idCd %>">
                 <input type="hidden" name="path" value="cd.jsp">
+                <%
+                    if(cardCd.getQuantita() != 0){
+                %>
                 <button class="btn">
                     <span>Add to Cart</span>
                     <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -192,13 +195,26 @@
                         <path d="M16 10a4 4 0 01-8 0"/>
                     </svg>
                 </button>
+                <%
+                    }
+                %>
             </form>
             <%
                 }
             %>
         </div>
         <div class="meta">
+            <%
+                if(cardCd.getQuantita() != 0){
+            %>
             <div class="stock">In Stock: <%=cardCd.getQuantita() %>
+                <%
+                }else{
+                %>
+                <div class="stock2">Non in Stock
+                <%
+                    }
+                %>
             </div>
         </div>
     </div>

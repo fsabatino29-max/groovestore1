@@ -4,7 +4,8 @@
 <%@ page import="model.query.QuerySelect" %>
 <%@ page import="model.bean.Artisti" %>
 <%@ page import="java.util.ArrayList" %>
-<%@ page import="java.sql.SQLException" %><%--
+<%@ page import="java.sql.SQLException" %>
+<%@ page import="model.bean.Ordini" %><%--
   Created by IntelliJ IDEA.
   User: casor
   Date: 16/06/2025
@@ -67,6 +68,9 @@
                     </li>
                     <li class="<% if ("InserimentoAccessorio".equals(view)) { %>active<% } %>">
                         <a href="areaRiservataAdmin.jsp?view=InserimentoAccessorio">Inserimento nuovo Accessorio</a>
+                    </li>
+                    <li class="<% if ("ModificaOrdine".equals(view)) { %>active<% } %>">
+                        <a href="areaRiservataAdmin.jsp?view=ModificaOrdine">Modifica Ordine</a>
                     </li>
                     <li class="logout">
                         <a href="areaRiservataAdmin.jsp?action=logout">Logout</a>
@@ -435,6 +439,82 @@
                     </div>
                 </form>
                 <%
+                    }else if("ModificaOrdine".equals(view)){
+                %><h4>Modifica Ordine</h4>
+
+                <% if (msg != null) {
+                    String alertClass = "success".equals(type) ? "alert-success" : "alert-danger"; %>
+                <div class="alert <%= alertClass %>">
+                    <%= msg %>
+                </div>
+                <%
+                    }
+                %>
+                <div class="form-group">
+                    <label>Seleziona l'ordine</label>
+                    <select name="ordini" id="ordini">
+                        <option value=""></option>
+                        <%
+                            ArrayList<Ordini> ordinis = new ArrayList<>();
+                            try {
+                                ordinis = qs.getAllOrdini();
+                            } catch (SQLException e) {
+                                throw new RuntimeException(e);
+                            }
+
+                            for(int i = 0; i < ordinis.size(); i++) {
+                        %>
+                        <option value="<%=ordinis.get(i).getCodiceOrdine()%>"><%=ordinis.get(i).getCodiceOrdine()%></option>
+                        <%
+                            }
+                        %>
+                    </select>
+                </div>
+                <form action="update-ordini" method="post">
+                    <input type="hidden" id="codiceOrdine" name="codiceOrdine">
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label>IdUtente</label>
+                            <input type="text" name="idUtente" id="idUtente" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label>idCarrello</label>
+                            <input type="text" name="idCarrello" id="idCarrello" readonly>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label>Stato</label>
+                        <input type="text" name="stato" id="stato" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Metodo di pagamento</label>
+                        <input type="text" name="metodo" id="metodo" readonly>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Data</label>
+                            <input type="text" name="data" id="data" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Totale</label>
+                            <input type="text" name="totale" id="totale" readonly>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="profile-button">Modifica Ordine</button>
+                    </div>
+                </form>
+
+                <%
                     }
                 %>
             </div>
@@ -443,5 +523,6 @@
 </div>
 <%@ include file="footer.jsp" %>
 <script src="./js/admin/updateArtista.js"></script>
+<script src="./js/admin/updateOrdine.js"></script>
 </body>
 </html>

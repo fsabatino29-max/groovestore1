@@ -200,6 +200,9 @@
         <h1>€<%=cd.get(0).getPrezzo()%></h1>
         <form action="add-to-cart-servlet" method="post">
         <div class="shop-wrapper">
+            <%
+                if(cd.get(0).getQuantita() != 0){
+            %>
         <div class="quantita-wrapper">
             <label for="quantita-input"></label>
             <input type="number" class="quantita-input" name="quantita-input" placeholder="1" min="1" max="<%=cd.get(0).getQuantita()%>">
@@ -239,10 +242,14 @@
                         <path d="M16 10a4 4 0 01-8 0"/>
                     </svg>
                 </button>
+            <%
+                    }
+                }
+            %>
             </div>
             </form>
             <%
-                    }
+
                 }else{
                     int idCd = 0;
                     try {

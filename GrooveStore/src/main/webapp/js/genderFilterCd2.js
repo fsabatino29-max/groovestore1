@@ -46,6 +46,25 @@ document.addEventListener("DOMContentLoaded", function () {
                             servlet = "preferiti-servlet-cd"
                         }
 
+                        let stock = "";
+                        let button = "";
+                        if(cd.quantita != 0) {
+                            stock =  `<div class="stock">` + "In Stock:" + cd.quantita + `</div>`;
+                            button = `<button class="btn">
+                                <span>Add to Cart</span>
+                                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4"/>
+                                          <line x1="3" y1="6" x2="21" y2="6"/>
+                                          <path d="M16 10a4 4 0 01-8 0"/>
+                                </svg>
+                              </button>`;
+                        }else{
+                            stock = `<div class="stock2">` +"Non in stock" + `</div>`
+                            button = ``;
+                        }
+
+
                         cards.innerHTML += `
                     <div class="card">
                       <div class="badge">
@@ -75,19 +94,11 @@ document.addEventListener("DOMContentLoaded", function () {
                           <form action="add-to-cart-servlet" method="post">
                                 <input type="hidden" name="idCd" value="`+ cd.idCd +`">
                                 <input type="hidden" name="path" value="cd.jsp">
-                                <button class="btn">
-                                    <span>Add to Cart</span>
-                                    <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                         stroke-width="2">
-                                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4"/>
-                                        <line x1="3" y1="6" x2="21" y2="6"/>
-                                        <path d="M16 10a4 4 0 01-8 0"/>
-                                    </svg>
-                                </button>
+                               `+button+`
                             </form> 
                         </div>
                         <div class="meta">
-                          <div class="stock">` + "In Stock:" + cd.quantita + `</div>
+                            `+stock+`
                         </div>
                       </div>
                     </div>`;
